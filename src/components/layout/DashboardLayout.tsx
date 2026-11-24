@@ -13,13 +13,13 @@ export default function DashboardLayout() {
   }, []);
 
   return (
-    <div className={`layout ${collapsed ? "is-collapesed" : ""}`}>
+    <div className={`layout ${collapsed ? "is-collapsed" : ""}`}>
       <Sidebar
         collapsed={collapsed}
         onToggle={() => setCollapsed((prev) => !prev)}
       />
 
-      <div className="sidebar-backdrop" onClick={() => setCollapsed(true)}/>
+      <div className="sidebar-backdrop" onClick={() => setCollapsed(true)} />
 
       <main className="content">
         <Navbar />

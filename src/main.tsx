@@ -7,7 +7,7 @@ import { StudentsProvider } from "@/context/StudentsProvider";
 import { SearchProvider } from "@/components/SearchProvider";
 import App from "./App";
 import "./index.css";
-import "@/styles/layout.css";
+import "@/styles/layout.css"
 import "@/styles/sidebar.css";
 import "@/styles/navbar.css";
 import "@/styles/dashboard.css";
