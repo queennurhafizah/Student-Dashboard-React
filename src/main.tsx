@@ -13,6 +13,7 @@ import "@/styles/navbar.css";
 import "@/styles/dashboard.css";
 import "@/styles/students.css";
 import "@/styles/settings.css";
+import "@/styles/notFound.css"
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
