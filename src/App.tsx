@@ -1,25 +1,38 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
+import CircularProgress from "@mui/material/CircularProgress";
 import DashboardLayout from "@/components/layout/DashboardLayout";
-import Dashboard from "@/pages/Dashboard";
-import Students from "@/pages/students/Students";
 import StudentsLayout from "@/pages/students/StudentsLayout";
-import StudentDetail from "@/pages/students/StudentDetail";
-import Settings from "@/pages/Settings";
-import NotFound from "@/pages/NotFound";
+
+const Dashboard = lazy(() => import("@/pages/Dashboard"));
+const Students = lazy(() => import("@/pages/students/Students"));
+const StudentDetail = lazy(() => import("@/pages/students/StudentDetail"));
+const Settings = lazy(() => import("@/pages/Settings"));
+const NotFound = lazy(() => import("@/pages/NotFound"));
+
+function PageLoader() {
+  return (
+    <div className="page-loader">
+      <CircularProgress size={32} />
+    </div>
+  );
+}
 
 function App() {
   return (
-    <Routes>
-      <Route element={<DashboardLayout />}>
-        <Route path="/" element={<Dashboard />} />
-        <Route path="/students" element={<StudentsLayout />}>
-          <Route index element={<Students />} />
-          <Route path=":id" element={<StudentDetail />} />
+    <Suspense fallback={<PageLoader />}>
+      <Routes>
+        <Route element={<DashboardLayout />}>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/students" element={<StudentsLayout />}>
+            <Route index element={<Students />} />
+            <Route path=":id" element={<StudentDetail />} />
+          </Route>
+          <Route path="/settings" element={<Settings />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
-        <Route path="/settings" element={<Settings />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+      </Routes>
+    </Suspense>
   );
 }
 

@@ -10,7 +10,7 @@ import { countByGender } from "@/lib/filterStudents";
 import { useStudents } from "@/context/StudentsProvider";
 import { useSettings } from "@/context/SettingsProvider";
 
-export default function Page() {
+export default function Dashboard() {
   const { students } = useStudents();
 
   const totalSiswa = students.length;

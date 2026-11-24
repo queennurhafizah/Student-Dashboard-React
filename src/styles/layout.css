@@ -18,6 +18,14 @@
   box-sizing: border-box;
 }
 
+/* ===== LOADER HALAMAN ===== */
+.page-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+}
+
 .layout.is-collapsed {
   grid-template-columns: 72px minmax(0, 1fr);
 }
