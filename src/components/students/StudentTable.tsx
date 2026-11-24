@@ -9,6 +9,7 @@ import TableContainer from "@mui/material/TableContainer";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import type { Student } from "@/data/student";
+import { Link } from "react-router-dom";
 
 type StudentTableProps = {
   students: Student[];
@@ -70,7 +71,9 @@ export default function StudentTable({
                   {numberOffset + index + 1}
                 </TableCell>
                 <TableCell>
-                  <span className="student-name">{student.name}</span>
+                  <Link to={`/students/${student.id}`} className="student-name">
+                    {student.name}
+                  </Link>
                 </TableCell>
                 <TableCell>{student.nis}</TableCell>
                 <TableCell>

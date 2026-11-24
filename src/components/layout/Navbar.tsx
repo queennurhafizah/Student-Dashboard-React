@@ -32,7 +32,10 @@ function getInitials(name: string) {
 
 export default function Navbar() {
   const { pathname } = useLocation();
-  const info = pageInfo[pathname] ?? { title: "Halaman", subtitle: "" };
+  const info =
+    pathname.startsWith("/students/") && pathname !== "/students"
+      ? { title: "Detail Siswa", subtitle: "Informasi lengkap siswa" }
+      : (pageInfo[pathname] ?? { title: "Halaman", subtitle: "" });
   const { query, setQuery } = useSearch();
   const { user } = useSettings();
 
@@ -71,7 +74,11 @@ export default function Navbar() {
         </div>
       )}
 
-      <Link to="/settings" className="navbar-profile" aria-label="Buka pengaturan akun">
+      <Link
+        to="/settings"
+        className="navbar-profile"
+        aria-label="Buka pengaturan akun"
+      >
         <Avatar className="navbar-avatar">{getInitials(user.nama)}</Avatar>
         <div className="navbar-user">
           <span className="navbar-name">{user.nama}</span>
