@@ -1,0 +1,392 @@
+.students-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+.students-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.students-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.students-card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.students-card-count {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #eef2ff;
+  color: #4f46e5;
+}
+
+.students-add-btn.MuiButton-root {
+  text-transform: none;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 8px 16px;
+  background-color: #4f46e5;
+  box-shadow: none;
+  margin-left: 24px;
+}
+
+.students-add-btn.MuiButton-root:hover {
+  background-color: #4338ca;
+  box-shadow: none;
+}
+
+.student-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.student-table {
+  min-width: 680px;
+}
+
+.student-table .MuiTableCell-head {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+  background-color: #f1f5f9;
+  border-bottom: 2px solid #cbd5e1;
+  padding: 12px 20px;
+}
+
+.student-table .MuiTableCell-body {
+  font-size: 14px;
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+  padding: 14px 20px;
+}
+
+.student-table .MuiTableRow-root:last-child .MuiTableCell-body {
+  border-bottom: none;
+}
+
+.student-table .MuiTableRow-hover:hover .MuiTableCell-body {
+  background-color: #f8fafc;
+}
+
+.student-table .student-empty {
+  padding: 32px 20px;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.student-table .col-no {
+  width: 56px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.student-name {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.kelas-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.student-table .MuiChip-root.gender-chip {
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.student-table .MuiChip-root.gender-chip--blue {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.student-table .MuiChip-root.gender-chip--pink {
+  background-color: #fce7f3;
+  color: #cc3976;
+}
+
+.student-table .MuiChip-root.status-chip {
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.student-table .MuiChip-root.status-chip--aktif {
+  background-color: #56c780;
+  color: #ffffff;
+}
+
+.student-table .MuiChip-root.status-chip--nonaktif {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+.student-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.student-edit-btn {
+  color: #4f46e5;
+  background-color: #eef2ff;
+}
+
+.student-edit-btn:hover {
+  background-color: #e0e7ff;
+}
+
+.student-delete-btn {
+  color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.student-delete-btn:hover {
+  background-color: #fee2e2;
+}
+
+.student-dialog {
+  border-radius: 20px;
+}
+
+.student-dialog-title {
+  padding: 24px 24px 4px !important;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.student-dialog .MuiDialogContent-root {
+  padding: 8px 24px 20px;
+}
+
+.student-dialog-subtitle.MuiDialogContentText-root {
+  margin: 0 0 20px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.student-dialog .MuiDialogActions-root {
+  padding: 16px 24px 20px;
+  gap: 12px;
+}
+
+.student-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.student-field .MuiOutlinedInput-root {
+  min-height: 52px;
+  border-radius: 12px;
+  background-color: #f8fafc;
+  font-size: 14px;
+}
+
+.student-field .MuiOutlinedInput-input {
+  padding: 14px;
+}
+
+.student-field .MuiSelect-select.MuiOutlinedInput-input {
+  padding: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.student-field .MuiInputLabel-root {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.student-field .MuiInputLabel-root.Mui-focused {
+  color: #4f46e5;
+}
+
+.student-field .MuiOutlinedInput-notchedOutline {
+  border-color: #e2e8f0;
+}
+
+.student-field .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #cbd5e1;
+}
+
+.student-field .MuiOutlinedInput-root.Mui-focused {
+  background-color: #ffffff;
+}
+
+.student-field
+  .MuiOutlinedInput-root.Mui-focused
+  .MuiOutlinedInput-notchedOutline {
+  border-color: #4f46e5;
+  border-width: 1px;
+}
+
+.student-field .MuiFormHelperText-root {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.student-btn-cancel.MuiButton-root {
+  text-transform: none;
+  font-weight: 600;
+  color: #4f46e5;
+  border-radius: 10px;
+  padding: 8px 16px;
+}
+
+.student-btn-cancel.MuiButton-root:hover {
+  background-color: #eef2ff;
+}
+
+.student-btn-save.MuiButton-root,
+.student-btn-delete.MuiButton-root {
+  text-transform: none;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 8px 20px;
+  box-shadow: none;
+}
+
+.student-btn-save.MuiButton-root {
+  background-color: #4f46e5;
+}
+
+.student-btn-save.MuiButton-root:hover {
+  background-color: #4338ca;
+  box-shadow: none;
+}
+
+.student-btn-delete.MuiButton-root {
+  background-color: #dc2626;
+}
+
+.student-btn-delete.MuiButton-root:hover {
+  background-color: #b91c1c;
+  box-shadow: none;
+}
+
+.students-pagination.MuiTablePagination-root {
+  border-top: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.students-pagination .MuiToolbar-root {
+  padding-left: 16px;
+  padding-right: 16px;
+  min-height: 56px;
+}
+
+.students-pagination .MuiTablePagination-selectLabel,
+.students-pagination .MuiTablePagination-displayedRows {
+  margin: 0;
+  font-size: 13px;
+}
+
+.students-pagination .MuiTablePagination-select {
+  border-radius: 8px;
+}
+
+.students-pagination .MuiIconButton-root {
+  color: #4f46e5;
+}
+
+.students-pagination .MuiIconButton-root.Mui-disabled {
+  color: #cbd5e1;
+}
+
+.students-pagination .MuiTablePagination-selectIcon {
+  color: #4f46e5;
+}
+
+@media (max-width: 1024px) {
+  .student-table .MuiTableCell-head,
+  .student-table .MuiTableCell-body {
+    padding: 10px 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .students-card-header {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 16px;
+  }
+
+  .students-add-btn.MuiButton-root {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .student-table .MuiTableCell-head,
+  .student-table .MuiTableCell-body {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .student-actions {
+    gap: 12px;
+  }
+
+  .student-actions .MuiIconButton-root {
+    width: 36px;
+    height: 36px;
+  }
+
+  .student-dialog.MuiDialog-paper {
+    margin: 16px;
+  }
+
+  .student-dialog .MuiDialogContent-root {
+    padding: 8px 16px 16px;
+  }
+
+  .student-dialog .MuiDialogActions-root {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    padding: 12px 16px 16px;
+  }
+
+  .student-btn-cancel.MuiButton-root,
+  .student-btn-save.MuiButton-root,
+  .student-btn-delete.MuiButton-root {
+    width: 100%;
+  }
+
+  .students-pagination .MuiTablePagination-selectLabel {
+    display: none;
+  }
+
+  .students-pagination .MuiToolbar-root {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}

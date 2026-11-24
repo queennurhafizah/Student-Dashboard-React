@@ -1,0 +1,164 @@
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.settings-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  padding: 20px;
+}
+
+.settings-card-header {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.settings-card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.settings-card-desc {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.settings-field .MuiOutlinedInput-root {
+  min-height: 52px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  border-radius: 12px;
+  background-color: #f8fafc;
+  font-size: 14px;
+}
+
+.settings-field .MuiOutlinedInput-input,
+.settings-field .MuiSelect-select {
+  padding: 14px;
+  font-size: 14px;
+}
+
+.settings-field .MuiOutlinedInput-notchedOutline {
+  border-color: #e2e8f0;
+}
+
+.settings-field .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #cbd5e1;
+}
+
+.settings-field .MuiOutlinedInput-root.Mui-focused {
+  background-color: #ffffff;
+}
+
+.settings-field .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #4f46e5;
+  border-width: 1px;
+}
+
+.settings-field .MuiInputLabel-root {
+  font-size: 14px;
+}
+
+.settings-field .MuiInputLabel-shrink {
+  transform: translate(14px, -9px) scale(0.85);
+}
+
+.settings-field .MuiInputLabel-root.Mui-focused {
+  color: #4f46e5;
+}
+
+.settings-field .MuiFormHelperText-root {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.settings-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.settings-saved {
+  font-size: 13px;
+  color: #059669;
+}
+
+.settings-unsaved {
+  font-size: 13px;
+  color: #b45309;
+}
+
+.settings-save-btn.MuiButton-root {
+  text-transform: none;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 10px 20px;
+  background-color: #4f46e5;
+  box-shadow: none;
+}
+
+.settings-save-btn.MuiButton-root:hover {
+  background-color: #4338ca;
+  box-shadow: none;
+}
+
+.settings-save-btn.MuiButton-root.Mui-disabled {
+  background-color: #c7d2fe;
+  color: #ffffff;
+}
+
+.settings-reset-btn.MuiButton-root {
+  text-transform: none;
+  font-weight: 600;
+  color: #4f46e5;
+  border-radius: 12px;
+  padding: 10px 16px;
+}
+
+.settings-reset-btn.MuiButton-root:hover {
+  background-color: #eef2ff;
+}
+
+@media (max-width: 1024px) {
+  .settings-grid {
+    gap: 14px 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .settings-page {
+    gap: 16px;
+  }
+
+  .settings-card {
+    padding: 16px;
+  }
+
+  .settings-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .settings-save-btn.MuiButton-root {
+    width: 100%;
+  }
+}
