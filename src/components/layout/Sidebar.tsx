@@ -3,8 +3,7 @@ import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
 import PeopleOutlinedIcon from "@mui/icons-material/PeopleOutlined";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
-import MenuIcon from "@mui/icons-material/Menu";
-
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 const mainMenu = [
   { label: "Dashboard", href: "/", icon: <DashboardOutlinedIcon /> },
   { label: "Data Siswa", href: "/students", icon: <PeopleOutlinedIcon /> },
@@ -27,7 +26,7 @@ export default function Sidebar({ collapsed, onToggle }: SidebarProps) {
           onClick={onToggle}
           aria-label={collapsed ? "Buka sidebar" : "Tutup sidebar"}
         >
-          {collapsed ? <MenuIcon fontSize="small" /> : <ChevronLeftIcon fontSize="small" />}
+          {collapsed ? <ChevronRightIcon fontSize="small" /> : <ChevronLeftIcon fontSize="small" />}
         </button>
       </div>
 
