@@ -18,7 +18,6 @@
   box-sizing: border-box;
 }
 
-/* ===== LOADER HALAMAN ===== */
 .page-loader {
   display: flex;
   align-items: center;
@@ -30,7 +29,7 @@
   grid-template-columns: 72px minmax(0, 1fr);
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 768px) {
   .layout {
     grid-template-columns: 200px minmax(0, 1fr);
   }
@@ -40,7 +39,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 425px) {
   .layout {
     grid-template-columns: 72px minmax(0, 1fr);
   }

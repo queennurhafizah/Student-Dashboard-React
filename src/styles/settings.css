@@ -134,13 +134,13 @@
   background-color: #eef2ff;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 768px) {
   .settings-grid {
     gap: 14px 16px;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 452px) {
   .settings-page {
     gap: 16px;
   }
