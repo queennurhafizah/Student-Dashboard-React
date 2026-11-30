@@ -74,7 +74,16 @@ export default function Dashboard() {
         />
       </Box>
 
-      <div className="dashboard-split">
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "minmax(0, 1fr)",
+            md: "minmax(0, 1.6fr) minmax(0, 1fr)",
+          },
+          gap: 2.5,
+          alignItems: "start",
+        }}>
         <section className="students-card">
           <div className="students-card-header">
             <h3 className="students-card-title">5 Siswa Teratas</h3>
@@ -91,7 +100,7 @@ export default function Dashboard() {
         </section>
 
         <InactiveStudents students={inactiveStudents} />
-      </div>
+      </Box>
     </section>
   );
 }
