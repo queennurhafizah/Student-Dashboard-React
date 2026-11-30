@@ -26,6 +26,7 @@ const userFields: Field<UserProfile>[] = [
   { key: "nip", label: "NIP" },
   { key: "telepon", label: "Nomor Telepon", type: "tel" },
   { key: "jabatan", label: "Jabatan" },
+  { key: "password", label: "password", type: "password", required: true }
 ];
 
 const schoolFields: Field<SchoolInfo>[] = [
@@ -77,6 +78,7 @@ export default function SettingsForm() {
     if (schoolDraft.namaSekolah.trim() === "") newErrors.namaSekolah = "Nama sekolah wajib diisi";
     if (schoolDraft.tahunAjaran.trim() === "") newErrors.tahunAjaran = "Tahun ajaran wajib diisi";
     if (!isValidEmail(schoolDraft.emailSekolah)) newErrors.emailSekolah = "Format email tidak valid";
+    if (userDraft.password.trim() === "") newErrors.password = "Password wajib di isi"
 
     return newErrors;
   }

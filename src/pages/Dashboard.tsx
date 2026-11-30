@@ -9,6 +9,7 @@ import StudentTable from "@/components/students/StudentTable";
 import { countByGender } from "@/lib/filterStudents";
 import { useStudents } from "@/context/StudentsProvider";
 import { useSettings } from "@/context/SettingsProvider";
+import Box from "@mui/material/Box";
 
 export default function Dashboard() {
   const { students } = useStudents();
@@ -35,7 +36,18 @@ export default function Dashboard() {
         </p>
       </div>
 
-      <div className="stats-grid">
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "repeat(1, minmax(0, 1fr))",
+            sm: "repeat(2, minmax(0, 1fr))",
+            md: "repeat(2, minmax(0, 1fr))",
+            lg: "repeat(4, minmax(0, 1fr))",
+          },
+          gap: 2,
+        }}
+      >
         <StatCard
           title="Total Siswa"
           value={totalSiswa}
@@ -60,7 +72,7 @@ export default function Dashboard() {
           icon={<SchoolOutlinedIcon />}
           variant="green"
         />
-      </div>
+      </Box>
 
       <div className="dashboard-split">
         <section className="students-card">

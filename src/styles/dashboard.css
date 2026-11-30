@@ -53,17 +53,6 @@
   color: rgba(255, 255, 255, 0.85);
 }
 
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  width: 100%;
-}
-
-.stats-grid > .stat-card {
-  min-width: 0;
-}
-
 .stat-card {
   display: flex;
   align-items: center;
@@ -241,11 +230,6 @@
 }
 
 @media (max-width: 768px) {
-  .stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-
   .dashboard-split {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -254,11 +238,6 @@
 @media (max-width: 425px) {
   .dashboard {
     gap: 16px;
-  }
-
-  .stats-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
   }
 
   .stat-card {

@@ -4,6 +4,7 @@ export type UserProfile = {
   nip: string;
   telepon: string;
   jabatan: string;
+  password: string;
 };
 
 export type SchoolInfo = {
@@ -21,6 +22,7 @@ export const initialUser: UserProfile = {
   nip: "198501012010011001",
   telepon: "081249625724",
   jabatan: "Admin",
+  password: "admin123"
 };
 
 export const initialSchool: SchoolInfo = {
