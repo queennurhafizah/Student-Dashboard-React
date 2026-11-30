@@ -6,23 +6,6 @@
   overflow: hidden;
 }
 
-.students-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 16px 20px;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.students-card-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
 .students-card-title {
   margin: 0;
   font-size: 16px;
@@ -37,21 +20,6 @@
   border-radius: 999px;
   background-color: #eef2ff;
   color: #4f46e5;
-}
-
-.students-add-btn.MuiButton-root {
-  text-transform: none;
-  font-weight: 600;
-  border-radius: 10px;
-  padding: 8px 16px;
-  background-color: #4f46e5;
-  box-shadow: none;
-  margin-left: 24px;
-}
-
-.students-add-btn.MuiButton-root:hover {
-  background-color: #4338ca;
-  box-shadow: none;
 }
 
 .student-table-wrapper {
@@ -71,14 +39,6 @@
   color: #475569;
   background-color: #f1f5f9;
   border-bottom: 2px solid #cbd5e1;
-  padding: 12px 20px;
-}
-
-.student-table .MuiTableCell-body {
-  font-size: 14px;
-  color: #334155;
-  border-bottom: 1px solid #f1f5f9;
-  padding: 14px 20px;
 }
 
 .student-table .MuiTableRow-root:last-child .MuiTableCell-body {
@@ -153,12 +113,6 @@
   color: #ffffff;
 }
 
-.student-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
 .student-edit-btn {
   color: #4f46e5;
   background-color: #eef2ff;
@@ -196,11 +150,6 @@
   margin: 0 0 20px;
   font-size: 13px;
   color: #64748b;
-}
-
-.student-dialog .MuiDialogActions-root {
-  padding: 16px 24px 20px;
-  gap: 12px;
 }
 
 .student-form {
@@ -259,55 +208,10 @@
   font-size: 12px;
 }
 
-.student-btn-cancel.MuiButton-root {
-  text-transform: none;
-  font-weight: 600;
-  color: #4f46e5;
-  border-radius: 10px;
-  padding: 8px 16px;
-}
-
-.student-btn-cancel.MuiButton-root:hover {
-  background-color: #eef2ff;
-}
-
-.student-btn-save.MuiButton-root,
-.student-btn-delete.MuiButton-root {
-  text-transform: none;
-  font-weight: 600;
-  border-radius: 10px;
-  padding: 8px 20px;
-  box-shadow: none;
-}
-
-.student-btn-save.MuiButton-root {
-  background-color: #4f46e5;
-}
-
-.student-btn-save.MuiButton-root:hover {
-  background-color: #4338ca;
-  box-shadow: none;
-}
-
-.student-btn-delete.MuiButton-root {
-  background-color: #dc2626;
-}
-
-.student-btn-delete.MuiButton-root:hover {
-  background-color: #b91c1c;
-  box-shadow: none;
-}
-
 .students-pagination.MuiTablePagination-root {
   border-top: 1px solid #e2e8f0;
   color: #64748b;
   font-size: 13px;
-}
-
-.students-pagination .MuiToolbar-root {
-  padding-left: 16px;
-  padding-right: 16px;
-  min-height: 56px;
 }
 
 .students-pagination .MuiTablePagination-selectLabel,
@@ -330,115 +234,4 @@
 
 .students-pagination .MuiTablePagination-selectIcon {
   color: #4f46e5;
-}
-
-@media (max-width: 768px) {
-  .student-table .MuiTableCell-head,
-  .student-table .MuiTableCell-body {
-    padding: 10px 14px;
-  }
-}
-
-@media (max-width: 452px) {
-  .students-card-header {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 14px 16px;
-  }
-
-  .students-add-btn.MuiButton-root {
-    margin-left: 0;
-    width: 100%;
-  }
-
-  .student-table .MuiTableCell-head,
-  .student-table .MuiTableCell-body {
-    padding: 10px 12px;
-    font-size: 13px;
-  }
-
-  .student-actions {
-    gap: 12px;
-  }
-
-  .student-actions .MuiIconButton-root {
-    width: 36px;
-    height: 36px;
-  }
-
-  .student-dialog.MuiDialog-paper {
-    margin: 16px;
-  }
-
-  .student-dialog .MuiDialogContent-root {
-    padding: 8px 16px 16px;
-  }
-
-  .student-dialog .MuiDialogActions-root {
-    flex-direction: column-reverse;
-    align-items: stretch;
-    padding: 12px 16px 16px;
-  }
-
-  .student-btn-cancel.MuiButton-root,
-  .student-btn-save.MuiButton-root,
-  .student-btn-delete.MuiButton-root {
-    width: 100%;
-  }
-
-  .students-pagination .MuiTablePagination-selectLabel {
-    display: none;
-  }
-
-  .students-pagination .MuiToolbar-root {
-    padding-left: 8px;
-    padding-right: 8px;
-  }
-
-  .student-detail-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-  }
-
-  .student-detail-value {
-    text-align: left;
-  }
-}
-
-// Detail Siswa
-
-.student-detail {
-  overflow: hidden;
-}
-
-.student-detail-body {
-  display: flex;
-  flex-direction: column;
-  padding: 8px 24px 24px;
-}
-
-.student-detail-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 16px 0;
-  border-bottom: 1px solid #f1f5f9;
-}
-
-.student-detail-row:last-child {
-  border-bottom: none;
-}
-
-.student-detail-label {
-  font-size: 13px;
-  color: #64748b;
-}
-
-.student-detail-value {
-  font-size: 14px;
-  font-weight: 600;
-  color: #0f172a;
-  text-align: right;
 }

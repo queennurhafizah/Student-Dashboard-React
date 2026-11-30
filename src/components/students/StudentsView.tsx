@@ -9,6 +9,7 @@ import type { Student } from "@/data/student";
 import StudentTable from "@/components/students/StudentTable";
 import StudentFormDialog from "@/components/students/StudentFormDialog";
 import DeleteConfirmDialog from "@/components/students/DeleteConfirmDialog";
+import Box from "@mui/material/Box";
 
 export default function StudentsView() {
   const { students, addStudent, updateStudent, deleteStudent } = useStudents();
@@ -34,12 +35,12 @@ export default function StudentsView() {
 
   const pageStudents = filtered.slice(
     currentPage * rowsPerPage,
-    currentPage * rowsPerPage + rowsPerPage
+    currentPage * rowsPerPage + rowsPerPage,
   );
 
   function checkNisTaken(nis: string): string | null {
     const owner = students.find(
-      (s) => s.nis === nis && s.id !== editingStudent?.id
+      (s) => s.nis === nis && s.id !== editingStudent?.id,
     );
     return owner ? owner.name : null;
   }
@@ -73,7 +74,18 @@ export default function StudentsView() {
 
   return (
     <section className="students-card">
-      <div className="students-card-header">
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: { xs: "column", sm: "row" },
+          alignItems: { xs: "stretch", sm: "center" },
+          justifyContent: "space-between",
+          gap: 1.5,
+          px: { xs: 2, sm: 2.5 },
+          py: { xs: 2, sm: 2 },
+          borderBottom: "1px solid #e2e8f0",
+        }}
+      >
         <div className="students-card-heading">
           <h2 className="students-card-title">Daftar Siswa</h2>
           <span className="students-card-count">
@@ -82,16 +94,24 @@ export default function StudentsView() {
               : `${students.length} siswa`}
           </span>
         </div>
-
         <Button
           variant="contained"
           startIcon={<AddIcon />}
-          className="students-add-btn"
           onClick={openAdd}
+          sx={{
+            width: { xs: "100%", sm: "auto" },
+            ml: { sm: 3 },
+            textTransform: "none",
+            fontWeight: 600,
+            borderRadius: "10px",
+            bgcolor: "#4f46e5",
+            boxShadow: "none",
+            "&:hover": { bgcolor: "#4338ca", boxShadow: "none" },
+          }}
         >
           Tambah Siswa
         </Button>
-      </div>
+      </Box>
 
       <StudentTable
         students={pageStudents}
@@ -101,6 +121,14 @@ export default function StudentsView() {
       />
 
       <TablePagination
+        sx={{
+          "& .MuiTablePagination-selectLabel": {
+            display: { xs: "none", md: "block" },
+          },
+          "& .MuiToolbar-root": {
+            px: { xs: 1, md: 2 },
+          },
+        }}
         component="div"
         className="students-pagination"
         count={filtered.length}

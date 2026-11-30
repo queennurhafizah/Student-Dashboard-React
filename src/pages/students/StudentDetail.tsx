@@ -56,7 +56,7 @@ export default function StudentDetail() {
     <div className="student-detail">
       <section className="student-detail-greeting">
         <p className="student-detail-intro">
-          Kelola dan perbarui informasi profil serta status akademik{" "}
+          Kelola dan perbarui informasi profil serta status akademik
           <strong>siswa</strong> dengan <strong>mudah</strong> di sini.
         </p>
         <span className="student-detail-divider" />
@@ -72,8 +72,8 @@ export default function StudentDetail() {
             },
             rowGap: { xs: 2.75, md: 3.5 },
             columnGap: { xs: 0, md: 6 },
-          }}>
-          {" "}
+          }}
+        >
           <div className="student-detail-item">
             <span className="student-detail-label">
               <PersonOutlinedIcon /> Nama Lengkap
@@ -114,15 +114,28 @@ export default function StudentDetail() {
           component={Link}
           to="/students"
           startIcon={<ArrowBackIcon />}
-          className="student-btn-cancel"
+          sx={{
+            textTransform: "none",
+            fontWeight: 600,
+            color: "#4f46e5",
+            borderRadius: "10px",
+            "&:hover": { bgcolor: "#eef2ff" },
+          }}
         >
           Kembali
         </Button>
         <Button
           variant="contained"
           startIcon={<EditOutlinedIcon />}
-          className="students-add-btn"
           onClick={openEdit}
+          sx={{
+            textTransform: "none",
+            fontWeight: 600,
+            borderRadius: "10px",
+            bgcolor: "#4f46e5",
+            boxShadow: "none",
+            "&:hover": { bgcolor: "#4338ca", boxShadow: "none" },
+          }}
         >
           Ubah
         </Button>

@@ -31,20 +31,36 @@ export default function DeleteConfirmDialog({
 
       <DialogContent>
         <DialogContentText className="student-dialog-subtitle">
-          Yakin ingin menghapus data{" "}
-          <strong>{student?.name}</strong> (NIS {student?.nis})?
-          Tindakan ini tidak bisa dibatalkan.
+          Yakin ingin menghapus data <strong>{student?.name}</strong> (NIS
+          {student?.nis})? Tindakan ini tidak bisa dibatalkan.
         </DialogContentText>
       </DialogContent>
 
-      <DialogActions className="student-dialog-actions">
-        <Button onClick={onClose} className="student-btn-cancel">
+      <DialogActions
+        sx={{
+          px: { xs: 2, md: 3 },
+          pb: { xs: 2, md: 2.5 },
+          pt: { xs: 1.5, md: 2 },
+          gap: 1.5,
+          flexDirection: { xs: "column-reverse", md: "row" },
+          alignItems: { xs: "stretch", md: "center" },
+        }}
+      >
+        <Button onClick={onClose} sx={{ width: { xs: "100%", md: "auto" } }}>
           Batal
         </Button>
         <Button
           onClick={onConfirm}
           variant="contained"
-          className="student-btn-delete"
+          sx={{
+            width: { xs: "100%", md: "auto" },
+            textTransform: "none",
+            fontWeight: 600,
+            borderRadius: "10px",
+            bgcolor: "#dc2626",
+            boxShadow: "none",
+            "&:hover": { bgcolor: "#b91c1c", boxShadow: "none" },
+          }}
         >
           Hapus
         </Button>

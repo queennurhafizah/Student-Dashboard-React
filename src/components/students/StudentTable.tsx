@@ -10,6 +10,17 @@ import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import type { Student } from "@/data/student";
 import { Link } from "react-router-dom";
+import Box from "@mui/material/Box";
+
+const headCellSx = {
+  px: { xs: 1.5, md: 2.5 },
+  py: { xs: 1.25, md: 1.5 },
+};
+
+const bodyCellSx = {
+  px: { xs: 1.5, md: 2.5 },
+  py: { xs: 1.5, md: 1.75 },
+};
 
 type StudentTableProps = {
   students: Student[];
@@ -32,16 +43,16 @@ export default function StudentTable({
       <Table className="student-table">
         <TableHead>
           <TableRow className="student-table-head-row">
-            <TableCell align="center" className="col-no">
+            <TableCell align="center" className="col-no" sx={headCellSx}>
               No
             </TableCell>
-            <TableCell>Nama</TableCell>
-            <TableCell>NIS</TableCell>
-            <TableCell>Kelas</TableCell>
-            <TableCell>Jenis Kelamin</TableCell>
-            <TableCell>Status</TableCell>
+            <TableCell sx={headCellSx}>Nama</TableCell>
+            <TableCell sx={headCellSx}>NIS</TableCell>
+            <TableCell sx={headCellSx}>Kelas</TableCell>
+            <TableCell sx={headCellSx}>Jenis Kelamin</TableCell>
+            <TableCell sx={headCellSx}>Status</TableCell>
             {showActions && (
-              <TableCell align="center" className="col-actions">
+              <TableCell align="center" className="col-actions" sx={headCellSx}>
                 Aksi
               </TableCell>
             )}
@@ -67,26 +78,26 @@ export default function StudentTable({
 
             return (
               <TableRow key={student.id} hover>
-                <TableCell align="center" className="col-no">
+                <TableCell align="center" className="col-no" sx={bodyCellSx}>
                   {numberOffset + index + 1}
                 </TableCell>
-                <TableCell>
+                <TableCell sx={bodyCellSx}>
                   <Link to={`/students/${student.id}`} className="student-name">
                     {student.name}
                   </Link>
                 </TableCell>
-                <TableCell>{student.nis}</TableCell>
-                <TableCell>
+                <TableCell sx={bodyCellSx}>{student.nis}</TableCell>
+                <TableCell sx={bodyCellSx}>
                   <span className="kelas-badge">{student.kelas}</span>
                 </TableCell>
-                <TableCell>
+                <TableCell sx={bodyCellSx}>
                   <Chip
                     label={isLaki ? "Laki-laki" : "Perempuan"}
                     size="small"
                     className={`gender-chip ${isLaki ? "gender-chip--blue" : "gender-chip--pink"}`}
                   />
                 </TableCell>
-                <TableCell>
+                <TableCell sx={bodyCellSx}>
                   <Chip
                     label={student.status}
                     size="small"
@@ -94,10 +105,24 @@ export default function StudentTable({
                   />
                 </TableCell>
                 {showActions && (
-                  <TableCell align="center" className="col-actions">
-                    <div className="student-actions">
+                  <TableCell
+                    align="center"
+                    className="col-actions"
+                    sx={bodyCellSx}
+                  >
+                    <Box
+                      sx={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: { xs: 1.5, md: 1 },
+                      }}
+                    >
                       {onEdit && (
                         <IconButton
+                          sx={{
+                            width: { xs: 36, md: 32 },
+                            height: { xs: 36, md: 32 },
+                          }}
                           size="small"
                           className="student-edit-btn"
                           onClick={() => onEdit(student)}
@@ -108,6 +133,10 @@ export default function StudentTable({
                       )}
                       {onDelete && (
                         <IconButton
+                          sx={{
+                            width: { xs: 36, md: 32 },
+                            height: { xs: 36, md: 32 },
+                          }}
                           size="small"
                           className="student-delete-btn"
                           onClick={() => onDelete(student)}
@@ -116,7 +145,7 @@ export default function StudentTable({
                           <DeleteOutlineIcon fontSize="small" />
                         </IconButton>
                       )}
-                    </div>
+                    </Box>
                   </TableCell>
                 )}
               </TableRow>

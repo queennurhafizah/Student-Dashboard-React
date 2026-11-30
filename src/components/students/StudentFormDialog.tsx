@@ -29,7 +29,10 @@ const emptyForm: StudentInput = {
   status: "Aktif",
 };
 
-function validateForm(form: StudentInput, nisTakenBy: string | null): FormErrors {
+function validateForm(
+  form: StudentInput,
+  nisTakenBy: string | null,
+): FormErrors {
   const errors: FormErrors = {};
 
   if (form.name.trim() === "") {
@@ -65,13 +68,16 @@ export default function StudentFormDialog({
           gender: student.gender,
           status: student.status,
         }
-      : emptyForm
+      : emptyForm,
   );
   const [errors, setErrors] = useState<FormErrors>({});
 
   const isEdit = Boolean(student);
 
-  function handleChange<K extends keyof StudentInput>(key: K, value: StudentInput[K]) {
+  function handleChange<K extends keyof StudentInput>(
+    key: K,
+    value: StudentInput[K],
+  ) {
     setForm((prev) => ({ ...prev, [key]: value }));
     if (key === "name" || key === "nis" || key === "kelas") {
       setErrors((prev) => ({ ...prev, [key]: undefined }));
@@ -154,7 +160,9 @@ export default function StudentFormDialog({
               className="student-field"
               label="Jenis Kelamin"
               value={form.gender}
-              onChange={(e) => handleChange("gender", e.target.value as "L" | "P")}
+              onChange={(e) =>
+                handleChange("gender", e.target.value as "L" | "P")
+              }
               fullWidth
             >
               <MenuItem value="L">Laki-laki</MenuItem>
@@ -166,7 +174,10 @@ export default function StudentFormDialog({
               label="Status"
               value={form.status}
               onChange={(e) =>
-                handleChange("status", e.target.value as "Aktif" | "Tidak Aktif")
+                handleChange(
+                  "status",
+                  e.target.value as "Aktif" | "Tidak Aktif",
+                )
               }
               fullWidth
             >
@@ -176,11 +187,24 @@ export default function StudentFormDialog({
           </div>
         </DialogContent>
 
-        <DialogActions className="student-dialog-actions">
-          <Button onClick={onClose} className="student-btn-cancel">
+        <DialogActions
+          sx={{
+            px: { xs: 2, md: 3 },
+            pb: { xs: 2, md: 2.5 },
+            pt: { xs: 1.5, md: 2 },
+            gap: 1.5,
+            flexDirection: { xs: "column-reverse", md: "row" },
+            alignItems: { xs: "stretch", md: "center" },
+          }}
+        >
+          <Button onClick={onClose} sx={{ width: { xs: "100%", md: "auto" } }}>
             Batal
           </Button>
-          <Button type="submit" variant="contained" className="student-btn-save">
+          <Button
+            type="submit"
+            variant="contained"
+            sx={{ width: { xs: "100%", md: "auto" } }}
+          >
             Simpan
           </Button>
         </DialogActions>
