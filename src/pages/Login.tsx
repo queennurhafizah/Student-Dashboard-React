@@ -56,28 +56,30 @@ export default function Login() {
       sx={{
         minHeight: "100vh",
         display: "flex",
+        flexDirection: { xs: "column", sm: "row" },
         background:
-          "linear-gradient(135deg, #4f46e5 0%, #6366f1 55%, #818cf8 100%)",
+          "linear-gradient(135deg, #4f46e5 0%, #6366f1 45%, #cbd0f8 100%)",
+        position: "relative",
+        overflow: "hidden",
       }}
     >
       <Box
         sx={{
-          display: { xs: "none", md: "flex" },
-          flex: 1,
+          display: { xs: "none", sm: "flex" },
+          flex: { sm: "1 1 50%", md: 1 },
           position: "relative",
           overflow: "hidden",
           flexDirection: "column",
           justifyContent: "center",
-          px: { md: 6, lg: 12 },
+          px: { sm: 4, lg: 20 },
           color: "#ffffff",
-          zIndex: 1,
           "&::before": {
             content: '""',
             position: "absolute",
             top: -120,
             left: -120,
-            width: 360,
-            height: 360,
+            width: { sm: 240, md: 360 },
+            height: { sm: 240, md: 360 },
             borderRadius: "50%",
             bgcolor: "rgba(255, 255, 255, 0.08)",
             pointerEvents: "none",
@@ -87,18 +89,28 @@ export default function Login() {
             position: "absolute",
             bottom: -160,
             right: -100,
-            width: 420,
-            height: 420,
+            width: { sm: 280, md: 420 },
+            height: { sm: 280, md: 420 },
             borderRadius: "50%",
             bgcolor: "rgba(255, 255, 255, 0.06)",
             pointerEvents: "none",
           },
         }}
       >
-        <Typography variant="h2" sx={{ mb: 2 }}>
+        <Typography
+          variant="h2"
+          sx={{
+            fontWeight: 800,
+            fontSize: { sm: 36, md: 56 },
+            lineHeight: 1.1,
+            mb: 2,
+          }}
+        >
           Hey, Hello!
         </Typography>
-        <Typography sx={{ fontSize: 24, fontWeight: 600, mb: 1.5 }}>
+        <Typography
+          sx={{ fontSize: { sm: 18, md: 22 }, fontWeight: 600, mb: 1.5 }}
+        >
           Selamat datang di Student Dashboard
         </Typography>
         <Typography sx={{ maxWidth: 420, opacity: 0.8, lineHeight: 1.7 }}>
@@ -109,29 +121,56 @@ export default function Login() {
 
       <Box
         sx={{
-          flex: { xs: 1, md: "0 0 40%" },
+          display: { xs: "flex", sm: "none" },
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          textAlign: "center",
+          color: "#ffffff",
+          px: 3,
+          pt: 6,
+          pb: 2,
+          minHeight: "25vh",
+        }}
+      >
+        <Typography
+          sx={{ fontWeight: 800, fontSize: 30, lineHeight: 1.15, mb: 1 }}
+        >
+          Hey, Hello!
+        </Typography>
+        <Typography sx={{ fontSize: 15, fontWeight: 500, opacity: 0.9 }}>
+          Selamat datang di Student Dashboard
+        </Typography>
+      </Box>
+
+      <Box
+        sx={{
+          flex: { xs: "1 1 auto", sm: "0 0 45%", md: "0 0 40%" },
           display: "flex",
-          alignItems: { xs: "center", md: "flex-end" },
-          justifyContent: { xs: "center", md: "flex-start" },
-          p: { xs: 2, sm: 4, md: 0 },
-          minHeight: "100vh",
+          alignItems: { xs: "flex-end", md: "flex-end" },
+          justifyContent: { xs: "center", sm: "flex-start" },
+          pr: { xs: 2, sm: 2 },
+          pl: { xs: 2, sm: 0 },
+          py: { xs: 0, sm: 0 }
         }}
       >
         <Card
           sx={{
             width: "100%",
-            maxWidth: { xs: 400, md: 420 },
-            height: { xs: "auto", md: "85vh" },
+            maxWidth: { xs: "100%", sm: 360, md: 420 },
+            height: { xs: "75vh", sm: "85vh", md: "85vh" },
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
-            borderRadius: { xs: 4, md: "24px 24px 0 0" },
+            borderRadius: { xs: "28px 28px 0 0", sm: "24px 24px 0 0", md: "24px 24px 0 0" },
             boxShadow: "0 20px 50px rgba(15, 23, 42, 0.18)",
+            overflow: "hidden"
           }}
         >
           <CardContent
             sx={{
               flex: 1,
+              minHeight: 0,
               display: "flex",
               flexDirection: "column",
               justifyContent: "flex-start",
