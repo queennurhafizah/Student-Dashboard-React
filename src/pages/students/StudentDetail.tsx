@@ -11,6 +11,7 @@ import BadgeOutlinedIcon from "@mui/icons-material/BadgeOutlined";
 import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
 import WcOutlinedIcon from "@mui/icons-material/WcOutlined";
 import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
+import Box from "@mui/material/Box";
 
 export default function StudentDetail() {
   const { id } = useParams();
@@ -60,30 +61,37 @@ export default function StudentDetail() {
         </p>
         <span className="student-detail-divider" />
       </section>
-      
+
       <section className="student-detail-card">
-        <div className="student-detail-grid">
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: {
+              xs: "minmax(0, 1fr)",
+              sm: "repeat(2, minmax(0, 1fr))",
+            },
+            rowGap: { xs: 2.75, md: 3.5 },
+            columnGap: { xs: 0, md: 6 },
+          }}>
+          {" "}
           <div className="student-detail-item">
             <span className="student-detail-label">
               <PersonOutlinedIcon /> Nama Lengkap
             </span>
             <span className="student-detail-value">{student.name}</span>
           </div>
-
           <div className="student-detail-item">
             <span className="student-detail-label">
               <BadgeOutlinedIcon /> NIS
             </span>
             <span className="student-detail-value">{student.nis}</span>
           </div>
-
           <div className="student-detail-item">
             <span className="student-detail-label">
               <SchoolOutlinedIcon /> Kelas
             </span>
             <span className="student-detail-value">{student.kelas}</span>
           </div>
-
           <div className="student-detail-item">
             <span className="student-detail-label">
               <WcOutlinedIcon /> Jenis Kelamin
@@ -92,14 +100,13 @@ export default function StudentDetail() {
               {genderLabel(student.gender)}
             </span>
           </div>
-
           <div className="student-detail-item">
             <span className="student-detail-label">
               <VerifiedUserOutlinedIcon /> Status
             </span>
             <span className="student-detail-badge">{student.status}</span>
           </div>
-        </div>
+        </Box>
       </section>
 
       <div className="student-detail-actions">
