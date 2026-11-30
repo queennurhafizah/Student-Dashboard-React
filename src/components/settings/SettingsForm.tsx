@@ -3,11 +3,9 @@ import type { FormEvent } from "react";
 import Button from "@mui/material/Button";
 import MenuItem from "@mui/material/MenuItem";
 import TextField from "@mui/material/TextField";
-import type {
-  SchoolInfo,
-  UserProfile,
-} from "@/data/settings";
+import type { SchoolInfo, UserProfile } from "@/data/settings";
 import { useSettings } from "@/context/SettingsProvider";
+import Box from "@mui/material/Box";
 
 type UserKey = keyof UserProfile;
 type SchoolKey = keyof SchoolInfo;
@@ -26,7 +24,7 @@ const userFields: Field<UserProfile>[] = [
   { key: "nip", label: "NIP" },
   { key: "telepon", label: "Nomor Telepon", type: "tel" },
   { key: "jabatan", label: "Jabatan" },
-  { key: "password", label: "password", type: "password", required: true }
+  { key: "password", label: "password", type: "password", required: true },
 ];
 
 const schoolFields: Field<SchoolInfo>[] = [
@@ -74,11 +72,16 @@ export default function SettingsForm() {
     const newErrors: Errors = {};
 
     if (userDraft.nama.trim() === "") newErrors.nama = "Nama wajib diisi";
-    if (!isValidEmail(userDraft.email)) newErrors.email = "Format email tidak valid";
-    if (schoolDraft.namaSekolah.trim() === "") newErrors.namaSekolah = "Nama sekolah wajib diisi";
-    if (schoolDraft.tahunAjaran.trim() === "") newErrors.tahunAjaran = "Tahun ajaran wajib diisi";
-    if (!isValidEmail(schoolDraft.emailSekolah)) newErrors.emailSekolah = "Format email tidak valid";
-    if (userDraft.password.trim() === "") newErrors.password = "Password wajib di isi"
+    if (!isValidEmail(userDraft.email))
+      newErrors.email = "Format email tidak valid";
+    if (schoolDraft.namaSekolah.trim() === "")
+      newErrors.namaSekolah = "Nama sekolah wajib diisi";
+    if (schoolDraft.tahunAjaran.trim() === "")
+      newErrors.tahunAjaran = "Tahun ajaran wajib diisi";
+    if (!isValidEmail(schoolDraft.emailSekolah))
+      newErrors.emailSekolah = "Format email tidak valid";
+    if (userDraft.password.trim() === "")
+      newErrors.password = "Password wajib di isi";
 
     return newErrors;
   }
@@ -106,7 +109,12 @@ export default function SettingsForm() {
     saveSchool(cleanSchool);
     setUserDraft(cleanUser);
     setSchoolDraft(cleanSchool);
-    setSavedAt(new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }));
+    setSavedAt(
+      new Date().toLocaleTimeString("id-ID", {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+    );
   }
 
   function handleReset() {
@@ -121,10 +129,21 @@ export default function SettingsForm() {
       <section className="settings-card">
         <div className="settings-card-header">
           <h2 className="settings-card-title">Informasi Pengguna</h2>
-          <p className="settings-card-desc">Data akun admin yang sedang login</p>
+          <p className="settings-card-desc">
+            Data akun admin yang sedang login
+          </p>
         </div>
 
-        <div className="settings-grid">
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: {
+              xs: "minmax(0, 1fr)",
+              sm: "repeat(2, minmax(0, 1fr))",
+            },
+            gap: { xs: 2, md: 2.5 },
+          }}
+        >
           {userFields.map((field) => (
             <TextField
               key={String(field.key)}
@@ -138,16 +157,27 @@ export default function SettingsForm() {
               fullWidth
             />
           ))}
-        </div>
+        </Box>
       </section>
 
       <section className="settings-card">
         <div className="settings-card-header">
           <h2 className="settings-card-title">Informasi Sekolah</h2>
-          <p className="settings-card-desc">Data identitas dan periode akademik sekolah</p>
+          <p className="settings-card-desc">
+            Data identitas dan periode akademik sekolah
+          </p>
         </div>
 
-        <div className="settings-grid">
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: {
+              xs: "minmax(0, 1fr)",
+              sm: "repeat(2, minmax(0, 1fr))",
+            },
+            gap: { xs: 2, md: 2.5 },
+          }}
+        >
           {schoolFields.map((field) =>
             field.options ? (
               <TextField
@@ -156,7 +186,9 @@ export default function SettingsForm() {
                 className="settings-field"
                 label={field.label}
                 value={schoolDraft[field.key as SchoolKey]}
-                onChange={(e) => updateSchool(field.key as SchoolKey, e.target.value)}
+                onChange={(e) =>
+                  updateSchool(field.key as SchoolKey, e.target.value)
+                }
                 fullWidth
               >
                 {field.options.map((option) => (
@@ -172,14 +204,16 @@ export default function SettingsForm() {
                 label={field.required ? `${field.label} *` : field.label}
                 type={field.type ?? "text"}
                 value={schoolDraft[field.key as SchoolKey]}
-                onChange={(e) => updateSchool(field.key as SchoolKey, e.target.value)}
+                onChange={(e) =>
+                  updateSchool(field.key as SchoolKey, e.target.value)
+                }
                 error={Boolean(errors[String(field.key)])}
                 helperText={errors[String(field.key)]}
                 fullWidth
               />
-            )
+            ),
           )}
-        </div>
+        </Box>
       </section>
 
       <div className="settings-actions">
