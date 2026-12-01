@@ -1,17 +1,54 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
+import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import Card from "@mui/material/Card";
+import Chip from "@mui/material/Chip";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import { useStudents } from "@/context/StudentsProvider";
-import StudentFormDialog from "@/components/students/StudentFormDialog";
-import { genderLabel } from "@/lib/filterStudents";
 import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
 import BadgeOutlinedIcon from "@mui/icons-material/BadgeOutlined";
 import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
 import WcOutlinedIcon from "@mui/icons-material/WcOutlined";
 import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
-import Box from "@mui/material/Box";
+import { useStudents } from "@/context/StudentsProvider";
+import StudentFormDialog from "@/components/students/StudentFormDialog";
+import { genderLabel } from "@/lib/filterStudents";
+
+type DetailItemProps = {
+  icon: ReactNode;
+  label: string;
+  children: ReactNode;
+};
+
+function DetailItem({ icon, label, children }: DetailItemProps) {
+  return (
+    <Box sx={{ minWidth: 0 }}>
+      <Stack
+        direction="row"
+        spacing={1}
+        sx={{ alignItems: "center", color: "#64748b", mb: 0.75 }}
+      >
+        <Box sx={{ display: "flex", color: "#94a3b8", "& svg": { fontSize: 18 } }}>
+          {icon}
+        </Box>
+        <Typography sx={{ fontSize: 14, fontWeight: 500, color: "#64748b" }}>
+          {label}
+        </Typography>
+      </Stack>
+      {children}
+    </Box>
+  );
+}
+
+const valueSx = {
+  fontSize: { xs: 16, md: 18 },
+  fontWeight: 700,
+  color: "#0f172a",
+  overflowWrap: "anywhere",
+};
 
 export default function StudentDetail() {
   const { id } = useParams();
@@ -37,6 +74,7 @@ export default function StudentDetail() {
   }
 
   const currentStudent = student;
+  const isAktif = student.status === "Aktif";
 
   function checkNisTaken(nis: string): string | null {
     const owner = students.find(
@@ -50,10 +88,8 @@ export default function StudentDetail() {
     setDialogOpen(true);
   }
 
-  const isAktif = student.status === "Aktif";
-
   return (
-    <div className="student-detail">
+    <Stack spacing={3}>
       <section className="student-detail-greeting">
         <p className="student-detail-intro">
           Kelola dan perbarui informasi profil serta status akademik{" "}
@@ -62,7 +98,14 @@ export default function StudentDetail() {
         <span className="student-detail-divider" />
       </section>
 
-      <section className="student-detail-card">
+      <Card
+        sx={{
+          p: { xs: 2.5, md: 4 },
+          border: "1px solid #e2e8f0",
+          borderRadius: "16px",
+          boxShadow: "0 1px 2px rgba(15, 23, 42, 0.04)",
+        }}
+      >
         <Box
           sx={{
             display: "grid",
@@ -70,46 +113,50 @@ export default function StudentDetail() {
               xs: "minmax(0, 1fr)",
               sm: "repeat(2, minmax(0, 1fr))",
             },
-            rowGap: { xs: 2.75, md: 3.5 },
+            rowGap: { xs: 2.5, md: 3.5 },
             columnGap: { xs: 0, md: 6 },
           }}
         >
-          <div className="student-detail-item">
-            <span className="student-detail-label">
-              <PersonOutlinedIcon /> Nama Lengkap
-            </span>
-            <span className="student-detail-value">{student.name}</span>
-          </div>
-          <div className="student-detail-item">
-            <span className="student-detail-label">
-              <BadgeOutlinedIcon /> NIS
-            </span>
-            <span className="student-detail-value">{student.nis}</span>
-          </div>
-          <div className="student-detail-item">
-            <span className="student-detail-label">
-              <SchoolOutlinedIcon /> Kelas
-            </span>
-            <span className="student-detail-value">{student.kelas}</span>
-          </div>
-          <div className="student-detail-item">
-            <span className="student-detail-label">
-              <WcOutlinedIcon /> Jenis Kelamin
-            </span>
-            <span className="student-detail-value">
-              {genderLabel(student.gender)}
-            </span>
-          </div>
-          <div className="student-detail-item">
-            <span className="student-detail-label">
-              <VerifiedUserOutlinedIcon /> Status
-            </span>
-            <span className="student-detail-badge">{student.status}</span>
-          </div>
-        </Box>
-      </section>
+          <DetailItem icon={<PersonOutlinedIcon />} label="Nama Lengkap">
+            <Typography sx={valueSx}>{student.name}</Typography>
+          </DetailItem>
 
-      <div className="student-detail-actions">
+          <DetailItem icon={<BadgeOutlinedIcon />} label="NIS">
+            <Typography sx={valueSx}>{student.nis}</Typography>
+          </DetailItem>
+
+          <DetailItem icon={<SchoolOutlinedIcon />} label="Kelas">
+            <Typography sx={valueSx}>{student.kelas}</Typography>
+          </DetailItem>
+
+          <DetailItem icon={<WcOutlinedIcon />} label="Jenis Kelamin">
+            <Typography sx={valueSx}>{genderLabel(student.gender)}</Typography>
+          </DetailItem>
+
+          <DetailItem icon={<VerifiedUserOutlinedIcon />} label="Status">
+            <Chip
+              label={student.status}
+              size="small"
+              sx={{
+                mt: 0.5,
+                fontSize: 12,
+                fontWeight: 600,
+                bgcolor: isAktif ? "#56c780" : "#ef4444",
+                color: "#ffffff",
+              }}
+            />
+          </DetailItem>
+        </Box>
+      </Card>
+
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: { xs: "column-reverse", sm: "row" },
+          justifyContent: "space-between",
+          gap: 1.5,
+        }}
+      >
         <Button
           component={Link}
           to="/students"
@@ -120,6 +167,7 @@ export default function StudentDetail() {
             color: "#4f46e5",
             borderRadius: "10px",
             "&:hover": { bgcolor: "#eef2ff" },
+            width: { xs: "100%", sm: "auto" },
           }}
         >
           Kembali
@@ -135,11 +183,12 @@ export default function StudentDetail() {
             bgcolor: "#4f46e5",
             boxShadow: "none",
             "&:hover": { bgcolor: "#4338ca", boxShadow: "none" },
+            width: { xs: "100%", sm: "auto" },
           }}
         >
           Ubah
         </Button>
-      </div>
+      </Box>
 
       <StudentFormDialog
         key={formKey}
@@ -149,6 +198,6 @@ export default function StudentDetail() {
         onClose={() => setDialogOpen(false)}
         onSave={(data) => updateStudent(currentStudent.id, data)}
       />
-    </div>
+    </Stack>
   );
 }
