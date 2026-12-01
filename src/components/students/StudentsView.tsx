@@ -155,15 +155,36 @@ export default function StudentsView() {
 
       <TablePagination
         sx={{
+          color: "#64748b",
+          fontSize: 13,
+          borderTop: "1px solid #e2e8f0",
+          "& .MuiToolbar-root": {
+            minHeight: 56,
+            px: { xs: 1, md: 2 },
+          },
           "& .MuiTablePagination-selectLabel": {
+            m: 0,
+            fontSize: 13,
             display: { xs: "none", md: "block" },
           },
-          "& .MuiToolbar-root": {
-            px: { xs: 1, md: 2 },
+          "& .MuiTablePagination-displayedRows": {
+            m: 0,
+            fontSize: 13,
+          },
+          "& .MuiTablePagination-select": {
+            borderRadius: "8px",
+          },
+          "& .MuiIconButton-root": {
+            color: "#4f46e5",
+          },
+          "& .MuiIconButton-root.Mui-disabled": {
+            color: "#cbd5e1",
+          },
+          "& .MuiTablePagination-selectIcon": {
+            color: "#4f46e5",
           },
         }}
         component="div"
-        className="students-pagination"
         count={filtered.length}
         page={currentPage}
         rowsPerPage={rowsPerPage}
