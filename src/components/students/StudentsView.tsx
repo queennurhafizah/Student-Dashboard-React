@@ -10,6 +10,9 @@ import StudentTable from "@/components/students/StudentTable";
 import StudentFormDialog from "@/components/students/StudentFormDialog";
 import DeleteConfirmDialog from "@/components/students/DeleteConfirmDialog";
 import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import Typography from "@mui/material/Typography";
+import Chip from "@mui/material/Chip";
 
 export default function StudentsView() {
   const { students, addStudent, updateStudent, deleteStudent } = useStudents();
@@ -62,7 +65,7 @@ export default function StudentsView() {
       updateStudent(editingStudent.id, data);
     } else {
       addStudent(data);
-    } 
+    }
   }
 
   function handleConfirmDelete() {
@@ -73,7 +76,14 @@ export default function StudentsView() {
   }
 
   return (
-    <section className="students-card">
+    <Card
+      sx={{
+        border: "1px solid #e2e8f0",
+        borderRadius: "16px",
+        boxShadow: "0 1px 2px rgba(15, 23, 42, 0.04)",
+        overflow: "hidden",
+      }}
+    >
       <Box
         sx={{
           display: "flex",
@@ -86,14 +96,37 @@ export default function StudentsView() {
           borderBottom: "1px solid #e2e8f0",
         }}
       >
-        <div className="students-card-heading">
-          <h2 className="students-card-title">Daftar Siswa</h2>
-          <span className="students-card-count">
-            {isFiltering
-              ? `${filtered.length} dari ${students.length} siswa`
-              : `${students.length} siswa`}
-          </span>
-        </div>
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 1.5,
+            flexWrap: "wrap",
+          }}
+        >
+          <Typography
+            component="h2"
+            sx={{ fontSize: 16, fontWeight: 700, color: "#0f172a" }}
+          >
+            Daftar Siswa
+          </Typography>
+          <Chip
+            size="small"
+            label={
+              isFiltering
+                ? `${filtered.length} dari ${students.length} siswa`
+                : `${students.length} siswa`
+            }
+            sx={{
+              fontSize: 13,
+              fontWeight: 600,
+              bgcolor: "#eef2ff",
+              color: "#4f46e5",
+              borderRadius: "999px",
+              px: 0.5,
+            }}
+          />
+        </Box>
         <Button
           variant="contained"
           startIcon={<AddIcon />}
@@ -158,6 +191,6 @@ export default function StudentsView() {
         onClose={() => setDeleteTarget(null)}
         onConfirm={handleConfirmDelete}
       />
-    </section>
+    </Card>
   );
 }

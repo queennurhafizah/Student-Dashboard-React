@@ -22,6 +22,38 @@ const bodyCellSx = {
   py: { xs: 1.5, md: 1.75 },
 };
 
+const genderChipSx = {
+  fontSize: 12,
+  fontWeight: 600,
+  borderRadius: "999px",
+  bgcolor: "#dbeafe",
+  color: "#1d4ed8",
+};
+
+const genderChipPinkSx = {
+  ...genderChipSx,
+  bgcolor: "#fce7f3",
+  color: "#cc3976",
+};
+
+const statusChipSx = {
+  fontSize: 12,
+  fontWeight: 600,
+  borderRadius: "999px",
+};
+
+const statusAktifSx = {
+  ...statusChipSx,
+  bgcolor: "#56c780",
+  color: "#ffffff",
+};
+
+const statusNonaktifSx = {
+  ...statusChipSx,
+  bgcolor: "#ef4444",
+  color: "#ffffff",
+};
+
 type StudentTableProps = {
   students: Student[];
   numberOffset?: number;
@@ -94,14 +126,14 @@ export default function StudentTable({
                   <Chip
                     label={isLaki ? "Laki-laki" : "Perempuan"}
                     size="small"
-                    className={`gender-chip ${isLaki ? "gender-chip--blue" : "gender-chip--pink"}`}
+                    sx={isLaki ? genderChipSx : genderChipPinkSx}
                   />
                 </TableCell>
                 <TableCell sx={bodyCellSx}>
                   <Chip
                     label={student.status}
                     size="small"
-                    className={`status-chip ${isAktif ? "status-chip--aktif" : "status-chip--nonaktif"}`}
+                    sx={isAktif ? statusAktifSx : statusNonaktifSx}
                   />
                 </TableCell>
                 {showActions && (
