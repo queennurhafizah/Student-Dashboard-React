@@ -31,7 +31,7 @@ export default function DeleteConfirmDialog({
 
       <DialogContent>
         <DialogContentText className="student-dialog-subtitle">
-          Yakin ingin menghapus data <strong>{student?.name}</strong> (NIS
+          Yakin ingin menghapus data <strong>{student?.name}</strong> (NIS{" "}
           {student?.nis})? Tindakan ini tidak bisa dibatalkan.
         </DialogContentText>
       </DialogContent>

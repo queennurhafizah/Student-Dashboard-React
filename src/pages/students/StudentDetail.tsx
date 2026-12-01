@@ -56,7 +56,7 @@ export default function StudentDetail() {
     <div className="student-detail">
       <section className="student-detail-greeting">
         <p className="student-detail-intro">
-          Kelola dan perbarui informasi profil serta status akademik
+          Kelola dan perbarui informasi profil serta status akademik{" "}
           <strong>siswa</strong> dengan <strong>mudah</strong> di sini.
         </p>
         <span className="student-detail-divider" />

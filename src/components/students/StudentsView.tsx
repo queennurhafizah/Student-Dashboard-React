@@ -62,7 +62,7 @@ export default function StudentsView() {
       updateStudent(editingStudent.id, data);
     } else {
       addStudent(data);
-    }
+    } 
   }
 
   function handleConfirmDelete() {
