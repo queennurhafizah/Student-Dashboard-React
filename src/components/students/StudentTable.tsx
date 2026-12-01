@@ -11,6 +11,7 @@ import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import type { Student } from "@/data/student";
 import { Link } from "react-router-dom";
 import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
 
 const headCellSx = {
   px: { xs: 1.5, md: 2.5 },
@@ -20,6 +21,9 @@ const headCellSx = {
 const bodyCellSx = {
   px: { xs: 1.5, md: 2.5 },
   py: { xs: 1.5, md: 1.75 },
+  fontSize: 14,
+  color: "#334155",
+  borderBottom: "1px solid #f1f5f9",
 };
 
 const genderChipSx = {
@@ -71,9 +75,21 @@ export default function StudentTable({
   const colCount = showActions ? 7 : 6;
 
   return (
-    <TableContainer className="student-table-wrapper">
-      <Table className="student-table">
-        <TableHead>
+    <TableContainer sx={{ width: "100%", overflow: "auto" }}>
+      <Table sx={{ minWidth: 680 }}>
+        <TableHead
+          sx={{
+            "& .MuiTableCell-head": {
+              fontSize: 12,
+              fontWeight: 700,
+              textTransform: "uppercase",
+              letterSpacing: "0.04",
+              color: "#475569",
+              bgcolor: "f1f5f9",
+              borderBottom: "2px solid #cbd5e1",
+            },
+          }}
+        >
           <TableRow className="student-table-head-row">
             <TableCell align="center" className="col-no" sx={headCellSx}>
               No
@@ -97,7 +113,7 @@ export default function StudentTable({
               <TableCell
                 colSpan={colCount}
                 align="center"
-                className="student-empty"
+                sx={{ py: 4, color: "#94a3b8", fontSize: 14 }}
               >
                 Data siswa tidak ditemukan
               </TableCell>
@@ -109,8 +125,24 @@ export default function StudentTable({
             const isLaki = student.gender === "L";
 
             return (
-              <TableRow key={student.id} hover>
-                <TableCell align="center" className="col-no" sx={bodyCellSx}>
+              <TableRow
+                key={student.id}
+                hover
+                sx={{
+                  "&:last-child td": { borderBottom: 0 },
+                  "&:hover td": { bgcolor: "f8fafc" },
+                }}
+              >
+                <TableCell
+                  align="center"
+                  className="col-no"
+                  sx={{
+                    ...bodyCellSx,
+                    width: 56,
+                    color: "#94a3b8",
+                    fontWeight: 600,
+                  }}
+                >
                   {numberOffset + index + 1}
                 </TableCell>
                 <TableCell sx={bodyCellSx}>

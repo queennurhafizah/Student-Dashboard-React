@@ -1,42 +1,3 @@
-.student-table-wrapper {
-  width: 100%;
-  overflow-x: auto;
-}
-
-.student-table {
-  min-width: 680px;
-}
-
-.student-table .MuiTableCell-head {
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #475569;
-  background-color: #f1f5f9;
-  border-bottom: 2px solid #cbd5e1;
-}
-
-.student-table .MuiTableRow-root:last-child .MuiTableCell-body {
-  border-bottom: none;
-}
-
-.student-table .MuiTableRow-hover:hover .MuiTableCell-body {
-  background-color: #f8fafc;
-}
-
-.student-table .student-empty {
-  padding: 32px 20px;
-  color: #94a3b8;
-  font-size: 14px;
-}
-
-.student-table .col-no {
-  width: 56px;
-  color: #94a3b8;
-  font-weight: 600;
-}
-
 .student-name {
   font-weight: 600;
   color: #0f172a;
@@ -75,33 +36,6 @@
   background-color: #fee2e2;
 }
 
-.student-dialog {
-  border-radius: 20px;
-}
-
-.student-dialog-title {
-  padding: 24px 24px 4px !important;
-  font-size: 20px;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.student-dialog .MuiDialogContent-root {
-  padding: 8px 24px 20px;
-}
-
-.student-dialog-subtitle.MuiDialogContentText-root {
-  margin: 0 0 20px;
-  font-size: 13px;
-  color: #64748b;
-}
-
-.student-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
 .student-field .MuiOutlinedInput-root {
   min-height: 52px;
   border-radius: 12px;
@@ -138,18 +72,6 @@
 
 .student-field .MuiOutlinedInput-root.Mui-focused {
   background-color: #ffffff;
-}
-
-.student-field
-  .MuiOutlinedInput-root.Mui-focused
-  .MuiOutlinedInput-notchedOutline {
-  border-color: #4f46e5;
-  border-width: 1px;
-}
-
-.student-field .MuiFormHelperText-root {
-  margin-top: 6px;
-  font-size: 12px;
 }
 
 .students-pagination.MuiTablePagination-root {

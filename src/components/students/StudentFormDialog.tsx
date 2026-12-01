@@ -10,6 +10,23 @@ import MenuItem from "@mui/material/MenuItem";
 import TextField from "@mui/material/TextField";
 import type { Student } from "@/data/student";
 import type { StudentInput } from "@/context/StudentsProvider";
+import Stack from "@mui/material/Stack";
+
+const fieldSx = {
+  "& .MuiOutlinedInput-root": {
+    minHeight: 52,
+    borderRadius: "12px",
+    bgcolor: "#f8fafc",
+    fontSize: 14,
+    "& fieldset": { borderColor: "#e2e8f0" },
+    "&:hover fieldset": { borderColor: "#cbd5e1" },
+    "&.Mui-focused": { bgcolor: "#ffffff" },
+    "&.Mui-focused fieldset": { borderColor: "#4f46e5", borderWidth: 1 },
+  },
+  "& .MuiInputLabel-root": { fontSize: 14, color: "#64748b" },
+  "& .MuiInputLabel-root.Mui-focused": { color: "#4f46e5" },
+  "& .MuiFormHelperText-root": { mt: "6px", fontSize: 12 },
+};
 
 type StudentFormDialogProps = {
   open: boolean;
@@ -110,23 +127,33 @@ export default function StudentFormDialog({
       onClose={onClose}
       fullWidth
       maxWidth="sm"
-      slotProps={{ paper: { className: "student-dialog" } }}
+      slotProps={{ paper: { sx: { borderRadius: "20px" } } }}
     >
       <form onSubmit={handleSubmit} noValidate>
-        <DialogTitle className="student-dialog-title">
+        <DialogTitle
+          sx={{
+            pt: 3,
+            pb: 0.5,
+            px: 3,
+            fontSize: 20,
+            fontWeight: 700,
+            color: "#0f172a",
+          }}
+        >
           {isEdit ? "Ubah Siswa" : "Tambah Siswa"}
         </DialogTitle>
 
-        <DialogContent>
-          <DialogContentText className="student-dialog-subtitle">
+        <DialogContent sx={{ pt: 1, pb: 2.5, px: { xs: 2, md: 3 } }}>
+          <DialogContentText sx={{ mb: 2.5, fontSize: 13, color: "#64748b" }}>
+            {" "}
             {isEdit
               ? "Perbarui data siswa. Field bertanda * wajib diisi."
               : "Isi data siswa baru dengan lengkap. Field bertanda * wajib diisi."}
           </DialogContentText>
 
-          <div className="student-form">
+          <Stack spacing={2}>
             <TextField
-              className="student-field"
+              sx={fieldSx}
               label="Nama"
               value={form.name}
               onChange={(e) => handleChange("name", e.target.value)}
@@ -136,7 +163,7 @@ export default function StudentFormDialog({
               fullWidth
             />
             <TextField
-              className="student-field"
+              sx={fieldSx}
               label="NIS"
               value={form.nis}
               onChange={(e) => handleChange("nis", e.target.value)}
@@ -146,7 +173,7 @@ export default function StudentFormDialog({
               fullWidth
             />
             <TextField
-              className="student-field"
+              sx={fieldSx}
               label="Kelas"
               value={form.kelas}
               onChange={(e) => handleChange("kelas", e.target.value)}
@@ -157,7 +184,7 @@ export default function StudentFormDialog({
             />
             <TextField
               select
-              className="student-field"
+              sx={fieldSx}
               label="Jenis Kelamin"
               value={form.gender}
               onChange={(e) =>
@@ -170,7 +197,7 @@ export default function StudentFormDialog({
             </TextField>
             <TextField
               select
-              className="student-field"
+              sx={fieldSx}
               label="Status"
               value={form.status}
               onChange={(e) =>
@@ -184,7 +211,7 @@ export default function StudentFormDialog({
               <MenuItem value="Aktif">Aktif</MenuItem>
               <MenuItem value="Tidak Aktif">Tidak Aktif</MenuItem>
             </TextField>
-          </div>
+          </Stack>
         </DialogContent>
 
         <DialogActions

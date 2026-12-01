@@ -25,12 +25,23 @@ export default function DeleteConfirmDialog({
       onClose={onClose}
       fullWidth
       maxWidth="xs"
-      slotProps={{ paper: { className: "student-dialog" } }}
+      slotProps={{ paper: { sx: { borderRadius: "20px" } } }}
     >
-      <DialogTitle className="student-dialog-title">Hapus Siswa</DialogTitle>
+      <DialogTitle
+        sx={{
+          pt: 3,
+          pb: 0.5,
+          px: 3,
+          fontSize: 20,
+          fontWeight: 700,
+          color: "#0f172a",
+        }}
+      >
+        Hapus Siswa
+      </DialogTitle>
 
       <DialogContent>
-        <DialogContentText className="student-dialog-subtitle">
+        <DialogContentText sx={{ fontSize: 13, color: "#64748b" }}>
           Yakin ingin menghapus data <strong>{student?.name}</strong> (NIS{" "}
           {student?.nis})? Tindakan ini tidak bisa dibatalkan.
         </DialogContentText>
@@ -38,22 +49,23 @@ export default function DeleteConfirmDialog({
 
       <DialogActions
         sx={{
-          px: { xs: 2, md: 3 },
-          pb: { xs: 2, md: 2.5 },
-          pt: { xs: 1.5, md: 2 },
+          px: { xs: 2, sm: 3 },
+          pb: { xs: 2, sm: 2.5 },
+          pt: { xs: 1.5, sm: 2 },
           gap: 1.5,
-          flexDirection: { xs: "column-reverse", md: "row" },
-          alignItems: { xs: "stretch", md: "center" },
+          flexDirection: { xs: "column-reverse", sm: "row" },
+          alignItems: { xs: "stretch", sm: "center" },
+          "& > :not(style) + :not(style)": { ml: 0 },
         }}
       >
-        <Button onClick={onClose} sx={{ width: { xs: "100%", md: "auto" } }}>
+        <Button onClick={onClose} sx={{ width: { xs: "100%", sm: "auto" } }}>
           Batal
         </Button>
         <Button
           onClick={onConfirm}
           variant="contained"
           sx={{
-            width: { xs: "100%", md: "auto" },
+            width: { xs: "100%", sm: "auto" },
             textTransform: "none",
             fontWeight: 600,
             borderRadius: "10px",
