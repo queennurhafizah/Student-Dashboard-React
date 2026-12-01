@@ -146,13 +146,39 @@ export default function StudentTable({
                   {numberOffset + index + 1}
                 </TableCell>
                 <TableCell sx={bodyCellSx}>
-                  <Link to={`/students/${student.id}`} className="student-name">
-                    {student.name}
+                  <Link
+                    to={`/students/${student.id}`}
+                    style={{ textDecoration: "none" }}
+                  >
+                    <Typography
+                      component="span"
+                      sx={{
+                        fontWeight: 600,
+                        color: "#0f172a",
+                        fontSize: "inherit",
+                        "&:hover": {
+                          color: "#4f46e5",
+                          textDecoration: "underline",
+                        },
+                      }}
+                    >
+                      {student.name}
+                    </Typography>
                   </Link>
                 </TableCell>
                 <TableCell sx={bodyCellSx}>{student.nis}</TableCell>
                 <TableCell sx={bodyCellSx}>
-                  <span className="kelas-badge">{student.kelas}</span>
+                  <Chip
+                    label={student.kelas}
+                    size="small"
+                    sx={{
+                      fontSize: 12,
+                      fontWeight: 600,
+                      borderRadius: "8px",
+                      bgcolor: "#f1f5f9",
+                      color: "#0f172a",
+                    }}
+                  />
                 </TableCell>
                 <TableCell sx={bodyCellSx}>
                   <Chip
@@ -186,6 +212,9 @@ export default function StudentTable({
                           sx={{
                             width: { xs: 36, md: 32 },
                             height: { xs: 36, md: 32 },
+                            color: "#4f46e5",
+                            bgcolor: "#eef2ff",
+                            "&:hover": { bgcolor: "#e0e7ff" },
                           }}
                           size="small"
                           className="student-edit-btn"
@@ -200,6 +229,9 @@ export default function StudentTable({
                           sx={{
                             width: { xs: 36, md: 32 },
                             height: { xs: 36, md: 32 },
+                            color: "#dc2626",
+                            bgcolor: "#fef2f2",
+                            "&:hover": { bgcolor: "#fee2e2" },
                           }}
                           size="small"
                           className="student-delete-btn"
