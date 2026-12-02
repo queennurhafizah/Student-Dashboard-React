@@ -1,5 +1,9 @@
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
+const BASE_URL = import.meta.env.VITE_API_URL;
 
+if (!BASE_URL) {
+        throw new Error("VITE_API_BASE_URL belum terbaca. Pastikan file .env ada di root project dan server sudah di restart");
+    }
+    
 export class ApiError extends Error {
     status: number;
     data: unknown;

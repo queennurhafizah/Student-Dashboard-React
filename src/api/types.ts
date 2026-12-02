@@ -1,5 +1,5 @@
 export type ApiStudent = {
-    id: string;
+    id: number;
     nisn: string;
     fullName: string;
     classId?: string;
