@@ -7,6 +7,8 @@ export type StudentInput = Omit<Student, "id">;
 
 type StudentsContextValue = {
   students: Student[];
+  loading: boolean;
+  error: string | null;
   addStudent: (data: StudentInput) => void;
   updateStudent: (id: number, data: StudentInput) => void;
   deleteStudent: (id: number) => void;
@@ -16,6 +18,8 @@ const StudentsContext = createContext<StudentsContextValue | null>(null);
 
 export function StudentsProvider({ children }: { children: ReactNode }) {
   const [students, setStudents] = useState<Student[]>(initialStudents);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   function addStudent(data: StudentInput) {
     setStudents((prev) => {
@@ -36,7 +40,14 @@ export function StudentsProvider({ children }: { children: ReactNode }) {
 
   return (
     <StudentsContext.Provider
-      value={{ students, addStudent, updateStudent, deleteStudent }}
+      value={{
+        students,
+        loading,
+        error,
+        addStudent,
+        updateStudent,
+        deleteStudent,
+      }}
     >
       {children}
     </StudentsContext.Provider>
