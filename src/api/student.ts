@@ -12,7 +12,7 @@ function mapStudent(item: ApiStudent): Student {
         name: item.fullName,
         nis: item.nisn,
         kelas: item.className,
-        gender: "L",
+        gender: item.gender,
         status: mapStatus(item.status),
     };
 }
