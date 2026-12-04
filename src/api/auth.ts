@@ -1,8 +1,4 @@
 import { apiRequest, setToken } from "@/api/client";
-import { useState } from "react";
-import type { ReactNode } from "react";
-import { login as apiLogin, logout as apiLogout } from "@/api/auth";
-import { getToken } from "@/api/client";
 
 type AuthContextValue = {
   isLoggedIn: boolean;
