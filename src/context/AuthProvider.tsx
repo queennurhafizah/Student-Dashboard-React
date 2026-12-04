@@ -1,33 +1,28 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
-import { useSettings } from "./SettingsProvider";
+import { createContext, useContext, useState } from "react";
+import type { ReactNode } from "react";
+import { login as apiLogin, logout as apiLogout } from "@/api/auth";
+import { getToken } from "@/api/client";
 
 const SESSION_KEY = "student-dashboard-session";
 
 type AuthContextValue = {
   isLoggedIn: boolean;
-  login: (email: string, password: string) => boolean;
+  login: (email: string, password: string) => Promise<void>;
   logout: () => void;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const { user } = useSettings();
-
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    () => localStorage.getItem(SESSION_KEY) === "1",
-  );
-
-  function login(email: string, password: string): boolean {
-    const ok = email.trim() === user.email && password === user.password;
-    if (!ok) return false;
-    localStorage.setItem(SESSION_KEY, "1");
+  const [ isLoggedIn, setIsLoggedIn ] = useState(() => getToken() !== null);
+  
+  async function login(email: string, password: string) {
+    await apiLogin(email.trim(), password);
     setIsLoggedIn(true);
-    return true;
   }
 
   function logout() {
-    localStorage.removeItem(SESSION_KEY);
+    apiLogout();
     setIsLoggedIn(false);
   }
 

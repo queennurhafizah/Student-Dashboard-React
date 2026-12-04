@@ -33,7 +33,7 @@ export default function Login() {
     return <Navigate to={from} replace />;
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     if (username.trim() === "" || password === "") {
@@ -41,14 +41,15 @@ export default function Login() {
       return;
     }
 
-    const ok = login(username, password);
-    if (!ok) {
-      setError("Username atau password salah.");
-      return;
+    try {
+      await login(username, password);
+      const from = (location.state as { from?: string } | null)?.from ?? "/";
+      navigate(from, { replace: true });
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Email atau password salah"
+      );
     }
-
-    const from = (location.state as { from?: string } | null)?.from ?? "/";
-    navigate(from, { replace: true });
   }
 
   return (
