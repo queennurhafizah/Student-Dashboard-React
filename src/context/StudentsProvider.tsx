@@ -1,7 +1,9 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext } from "react";
 import type { ReactNode } from "react";
 import { students as initialStudents } from "@/data/student";
 import type { Student } from "@/data/student";
+import { useEffect, useState } from "react";
+import { getStudents } from "@/api/student";
 
 export type StudentInput = Omit<Student, "id">;
 
@@ -18,19 +20,43 @@ const StudentsContext = createContext<StudentsContextValue | null>(null);
 
 export function StudentsProvider({ children }: { children: ReactNode }) {
   const [students, setStudents] = useState<Student[]>(initialStudents);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    getStudents()
+      .then((data) => {
+        if (!cancelled) setStudents(data);
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          setError(
+            err instanceof Error ? err.message : "Gagal mengambil data siswa",
+          );
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   function addStudent(data: StudentInput) {
     setStudents((prev) => {
-      const nextId = prev.length === 0 ? 1 : Math.max(...prev.map((s) => s.id)) + 1;
+      const nextId =
+        prev.length === 0 ? 1 : Math.max(...prev.map((s) => s.id)) + 1;
       return [...prev, { id: nextId, ...data }];
     });
   }
 
   function updateStudent(id: number, data: StudentInput) {
     setStudents((prev) =>
-      prev.map((student) => (student.id === id ? { id, ...data } : student))
+      prev.map((student) => (student.id === id ? { id, ...data } : student)),
     );
   }
 

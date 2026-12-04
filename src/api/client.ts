@@ -3,7 +3,7 @@ const BASE_URL = import.meta.env.VITE_API_URL;
 if (!BASE_URL) {
         throw new Error("VITE_API_BASE_URL belum terbaca. Pastikan file .env ada di root project dan server sudah di restart");
     }
-    
+
 export class ApiError extends Error {
     status: number;
     data: unknown;
@@ -51,4 +51,16 @@ export async function apiRequest<T>(
         throw new ApiError(response.status, message, data);
     }
     return data as T;
+
+}
+
+const TOKEN_KEY = "student-dashboard-token";
+
+export function getToken(): string | null {
+    return localStorage.getItem(TOKEN_KEY);
+}
+
+export function setToken(token: string | null) {
+    if (token) localStorage.setItem(TOKEN_KEY, token);
+    else localStorage.removeItem(TOKEN_KEY);
 }
