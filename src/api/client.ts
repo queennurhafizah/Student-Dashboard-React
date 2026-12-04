@@ -19,7 +19,7 @@ export class ApiError extends Error {
 type RequestOptions = {
     method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
     body?: unknown;
-    token?: string;
+    token?: string | null;
 };
 
 export async function apiRequest<T>(

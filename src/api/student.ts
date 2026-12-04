@@ -1,16 +1,18 @@
-import { apiRequest } from "@/api/client";
-import type { ApiListResponse, ApiStudent } from "@/api/types";
+import { apiRequest, getToken } from "@/api/client";
+import type { ApiListResponse, ApiSingleResponse, ApiStudent } from "@/api/types";
 import type { Student } from "@/data/student";
+import type { StudentInput } from "@/context/StudentsProvider";
 
 function mapStatus(status: string): Student["status"] {
-    return status.toLowerCase() === "active" ? "Aktif" : "Tidak Aktif";
+  const s = String(status).toLowerCase();
+  return s === "active" || s === "aktif" ? "Aktif" : "Tidak Aktif";
 }
 
 function mapStudent(item: ApiStudent): Student {
     return {
         id: item.id,
         name: item.fullName,
-        nis: item.nisn,
+        nis: item.nis,
         kelas: item.className,
         gender: item.gender,
         status: mapStatus(item.status),
@@ -20,4 +22,39 @@ function mapStudent(item: ApiStudent): Student {
 export async function getStudents(): Promise<Student[]> {
     const response = await apiRequest<ApiListResponse<ApiStudent>>("/students");
     return response.data.map(mapStudent);
+}
+
+function toApiBody(data: StudentInput) {
+  return {
+    nis: data.nis,
+    fullName: data.name,
+    className: data.kelas,
+    gender: data.gender,
+    status: data.status === "Aktif" ? "active" : "inactive",
+  };
+}
+
+export async function createStudent(data: StudentInput): Promise<Student> {
+  const res = await apiRequest<ApiSingleResponse<ApiStudent>>("/students", {
+    method: "POST",
+    body: toApiBody(data),
+    token: getToken(),
+  });
+  return mapStudent(res.data);
+}
+
+export async function updateStudentApi(id: number, data: StudentInput): Promise<Student> {
+  const res = await apiRequest<ApiSingleResponse<ApiStudent>>(`/students/${id}`, {
+    method: "PUT",
+    body: toApiBody(data),
+    token: getToken(),
+  });
+  return mapStudent(res.data);
+}
+
+export async function deleteStudentApi(id: number): Promise<void> {
+  await apiRequest(`/students/${id}`, {
+    method: "DELETE",
+    token: getToken(),
+  });
 }

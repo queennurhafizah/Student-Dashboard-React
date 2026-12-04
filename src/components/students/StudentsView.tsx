@@ -60,17 +60,21 @@ export default function StudentsView() {
     setDialogOpen(true);
   }
 
-  function handleSave(data: Parameters<typeof addStudent>[0]) {
+  async function handleSave(data: Parameters<typeof addStudent>[0]) {
     if (editingStudent) {
-      updateStudent(editingStudent.id, data);
+      await updateStudent(editingStudent.id, data);
     } else {
-      addStudent(data);
+      await addStudent(data);
     }
   }
 
-  function handleConfirmDelete() {
+  async function handleConfirmDelete() {
     if (deleteTarget) {
-      deleteStudent(deleteTarget.id);
+      try {
+        await deleteStudent(deleteTarget.id);
+      } catch (err) {
+        console.error("GAGAL HAPUS", err);
+      }
     }
     setDeleteTarget(null);
   }

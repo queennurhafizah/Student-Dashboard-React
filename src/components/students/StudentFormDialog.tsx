@@ -33,7 +33,7 @@ type StudentFormDialogProps = {
   student?: Student | null;
   checkNisTaken: (nis: string) => string | null;
   onClose: () => void;
-  onSave: (data: StudentInput) => void;
+  onSave: (data: StudentInput) => Promise<void>;
 };
 
 type FormErrors = Partial<Record<"name" | "nis" | "kelas", string>>;
@@ -101,7 +101,7 @@ export default function StudentFormDialog({
     }
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const cleaned: StudentInput = {
@@ -116,9 +116,15 @@ export default function StudentFormDialog({
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length > 0) return;
-
-    onSave(cleaned);
-    onClose();
+    
+    try {
+      await onSave(cleaned);
+      onClose();
+    } catch (err) {
+      setErrors({
+        nis: err instanceof Error ? err.message : "Gagal menyimpan data siswa",
+      });
+    }
   }
 
   return (
@@ -145,7 +151,6 @@ export default function StudentFormDialog({
 
         <DialogContent sx={{ pt: 1, pb: 2.5, px: { xs: 2, md: 3 } }}>
           <DialogContentText sx={{ mb: 2.5, fontSize: 13, color: "#64748b" }}>
-            {" "}
             {isEdit
               ? "Perbarui data siswa. Field bertanda * wajib diisi."
               : "Isi data siswa baru dengan lengkap. Field bertanda * wajib diisi."}

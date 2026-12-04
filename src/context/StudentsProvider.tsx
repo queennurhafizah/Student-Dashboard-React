@@ -3,7 +3,12 @@ import type { ReactNode } from "react";
 import { students as initialStudents } from "@/data/student";
 import type { Student } from "@/data/student";
 import { useEffect, useState } from "react";
-import { getStudents } from "@/api/student";
+import {
+  getStudents,
+  createStudent,
+  updateStudentApi,
+  deleteStudentApi,
+} from "@/api/student";
 
 export type StudentInput = Omit<Student, "id">;
 
@@ -12,9 +17,9 @@ type StudentsContextValue = {
   loading: boolean;
   error: string | null;
   reload: () => Promise<void>;
-  addStudent: (data: StudentInput) => void;
-  updateStudent: (id: number, data: StudentInput) => void;
-  deleteStudent: (id: number) => void;
+  addStudent: (data: StudentInput) => Promise<void>;
+  updateStudent: (id: number, data: StudentInput) => Promise<void>;
+  deleteStudent: (id: number) => Promise<void>;
 };
 
 const StudentsContext = createContext<StudentsContextValue | null>(null);
@@ -25,39 +30,38 @@ export function StudentsProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null);
 
   async function reload() {
-  setLoading(true);
-  try {
-    const data = await getStudents();
-    setStudents(data);
-    setError(null);
-  } catch (err) {
-    setError(err instanceof Error ? err.message : "Gagal mengambil data siswa");
-  } finally {
-    setLoading(false);
+    setLoading(true);
+    try {
+      const data = await getStudents();
+      setStudents(data);
+      setError(null);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Gagal mengambil data siswa",
+      );
+    } finally {
+      setLoading(false);
+    }
   }
+
+  useEffect(() => {
+    reload();
+  }, []);
+
+  async function addStudent(data: StudentInput) {
+  const created = await createStudent(data);
+  setStudents((prev) => [...prev, created]);
 }
 
-useEffect(() => {
-  reload();
-}, []);
+async function updateStudent(id: number, data: StudentInput) {
+  const updated = await updateStudentApi(id, data);
+  setStudents((prev) => prev.map((s) => (s.id === id ? updated : s)));
+}
 
-  function addStudent(data: StudentInput) {
-    setStudents((prev) => {
-      const nextId =
-        prev.length === 0 ? 1 : Math.max(...prev.map((s) => s.id)) + 1;
-      return [...prev, { id: nextId, ...data }];
-    });
-  }
-
-  function updateStudent(id: number, data: StudentInput) {
-    setStudents((prev) =>
-      prev.map((student) => (student.id === id ? { id, ...data } : student)),
-    );
-  }
-
-  function deleteStudent(id: number) {
-    setStudents((prev) => prev.filter((student) => student.id !== id));
-  }
+async function deleteStudent(id: number) {
+  await deleteStudentApi(id);
+  setStudents((prev) => prev.filter((s) => s.id !== id));
+}
 
   return (
     <StudentsContext.Provider

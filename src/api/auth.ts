@@ -1,11 +1,5 @@
 import { apiRequest, setToken } from "@/api/client";
 
-type AuthContextValue = {
-  isLoggedIn: boolean;
-  login: (email: string, password: string) => Promise<boolean>;
-  logout: () => void;
-};
-
 export type LoginUser = {
     id: string;
     email: string;
