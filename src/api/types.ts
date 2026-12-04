@@ -19,3 +19,25 @@ export type ApiListResponse<T> = {
     success: boolean;
     count: number;
 };
+
+export type ApiSingleResponse<T> = {
+  success: boolean;
+  message?: string;
+  data: T;
+};
+
+export type ApiSettings = {
+  id: number;
+  adminName: string;
+  adminEmail: string;
+  jabatan: string;
+  nip: string;
+  telepon: string;
+  schoolName: string;
+  npsn: string;
+  emailSekolah: string;
+  teleponSekolah: string;
+  academicYear: string;
+  semester: string;
+  updatedAt?: string;
+};
