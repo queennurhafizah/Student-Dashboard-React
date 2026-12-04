@@ -11,6 +11,7 @@ type StudentsContextValue = {
   students: Student[];
   loading: boolean;
   error: string | null;
+  reload: () => Promise<void>;
   addStudent: (data: StudentInput) => void;
   updateStudent: (id: number, data: StudentInput) => void;
   deleteStudent: (id: number) => void;
@@ -23,28 +24,22 @@ export function StudentsProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    let cancelled = false;
+  async function reload() {
+  setLoading(true);
+  try {
+    const data = await getStudents();
+    setStudents(data);
+    setError(null);
+  } catch (err) {
+    setError(err instanceof Error ? err.message : "Gagal mengambil data siswa");
+  } finally {
+    setLoading(false);
+  }
+}
 
-    getStudents()
-      .then((data) => {
-        if (!cancelled) setStudents(data);
-      })
-      .catch((err: unknown) => {
-        if (!cancelled) {
-          setError(
-            err instanceof Error ? err.message : "Gagal mengambil data siswa",
-          );
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+useEffect(() => {
+  reload();
+}, []);
 
   function addStudent(data: StudentInput) {
     setStudents((prev) => {
@@ -70,6 +65,7 @@ export function StudentsProvider({ children }: { children: ReactNode }) {
         students,
         loading,
         error,
+        reload,
         addStudent,
         updateStudent,
         deleteStudent,

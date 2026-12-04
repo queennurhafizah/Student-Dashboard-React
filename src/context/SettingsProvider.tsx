@@ -1,17 +1,16 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { initialUser, initialSchool } from "@/data/settings";
+import { getSettings, updateSettings } from "@/api/settings";
+import { initialSchool, initialUser } from "@/data/settings";
 import type { SchoolInfo, UserProfile } from "@/data/settings";
-import { getSettings } from "@/api/settings";
-import { data } from "react-router-dom";
 
 type SettingsContextValue = {
   user: UserProfile;
   school: SchoolInfo;
   loading: boolean;
   error: string | null;
-  saveUser: (data: UserProfile) => void;
-  saveSchool: (data: SchoolInfo) => void;
+  saveAll: (newUser: UserProfile, newSchool: SchoolInfo) => Promise<void>;
+  reload: () => Promise<void>;
 };
 
 const SettingsContext = createContext<SettingsContextValue | null>(null);
@@ -20,41 +19,36 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<UserProfile>(initialUser);
   const [school, setSchool] = useState<SchoolInfo>(initialSchool);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null> (null);
+  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    let cancelled = false;
-
-    getSettings()
-      .then((data) => {
-        if(cancelled) return;
-        setUser(data.user);
-        setSchool(data.school);
-      })
-      .catch((error: unknown) => {
-        if (!cancelled) {
-          setError(error instanceof Error ? error.message : "Gagal mengambil pengaturan")
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  function saveUser(data: UserProfile) {
-    setUser(data);
+  async function reload() {
+    setLoading(true);
+    try {
+      const data = await getSettings();
+      setUser(data.user);
+      setSchool(data.school);
+      setError(null);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal mengambil pengaturan");
+    } finally {
+      setLoading(false);
+    }
   }
 
-  function saveSchool(data: SchoolInfo) {
-    setSchool(data);
+  useEffect(() => {
+    reload();
+  }, []);
+
+  async function saveAll(newUser: UserProfile, newSchool: SchoolInfo) {
+    await updateSettings(newUser, newSchool);
+    setUser(newUser);
+    setSchool(newSchool);
   }
 
   return (
-    <SettingsContext.Provider value={{ user, school, loading, error, saveUser, saveSchool }}>
+    <SettingsContext.Provider
+      value={{ user, school, loading, error, saveAll, reload }}
+    >
       {children}
     </SettingsContext.Provider>
   );

@@ -3,8 +3,6 @@ import type { ReactNode } from "react";
 import { login as apiLogin, logout as apiLogout } from "@/api/auth";
 import { getToken } from "@/api/client";
 
-const SESSION_KEY = "student-dashboard-session";
-
 type AuthContextValue = {
   isLoggedIn: boolean;
   login: (email: string, password: string) => Promise<void>;

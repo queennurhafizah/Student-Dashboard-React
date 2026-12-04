@@ -17,6 +17,8 @@ import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import { useAuth } from "@/context/AuthProvider";
 import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
 import Divider from "@mui/material/Divider";
+import { useSettings } from "@/context/SettingsProvider";
+import { useStudents } from "@/context/StudentsProvider";
 
 export default function Login() {
   const { isLoggedIn, login } = useAuth();
@@ -27,6 +29,8 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const { reload: reloadSettings } = useSettings();
+  const { reload: reloadStudents } = useStudents();
 
   if (isLoggedIn) {
     const from = (location.state as { from?: string } | null)?.from ?? "/";
@@ -43,11 +47,12 @@ export default function Login() {
 
     try {
       await login(username, password);
+      await Promise.all([reloadSettings(), reloadStudents()]);
       const from = (location.state as { from?: string } | null)?.from ?? "/";
       navigate(from, { replace: true });
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Email atau password salah"
+        err instanceof Error ? err.message : "Email atau password salah",
       );
     }
   }
@@ -152,7 +157,7 @@ export default function Login() {
           justifyContent: { xs: "center", sm: "flex-start" },
           pr: { xs: 2, sm: 2 },
           pl: { xs: 2, sm: 0 },
-          py: { xs: 0, sm: 0 }
+          py: { xs: 0, sm: 0 },
         }}
       >
         <Card
@@ -163,9 +168,13 @@ export default function Login() {
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
-            borderRadius: { xs: "28px 28px 0 0", sm: "24px 24px 0 0", md: "24px 24px 0 0" },
+            borderRadius: {
+              xs: "28px 28px 0 0",
+              sm: "24px 24px 0 0",
+              md: "24px 24px 0 0",
+            },
             boxShadow: "0 20px 50px rgba(15, 23, 42, 0.18)",
-            overflow: "hidden"
+            overflow: "hidden",
           }}
         >
           <CardContent
