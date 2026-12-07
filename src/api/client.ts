@@ -45,6 +45,10 @@ export async function apiRequest<T>(
     const text = await response.text();
     const data = text ? JSON.parse(text) : undefined;
 
+    if (response.status === 401 && getToken()) {
+        handleUnauthorized();
+    }
+    
     if (!response.ok) {
         const message =
             (data && typeof data.message === "string" && data.message) || `Request gagal dengan status ${response.status}`;
@@ -63,4 +67,10 @@ export function getToken(): string | null {
 export function setToken(token: string | null) {
     if (token) localStorage.setItem(TOKEN_KEY, token);
     else localStorage.removeItem(TOKEN_KEY);
+}
+
+export const AUTH_EXPIRED_EVENT = "auth:expired";
+function handleUnauthorized() {
+    setToken(null);
+    window.dispatchEvent(new Event(AUTH_EXPIRED_EVENT));
 }
