@@ -4,7 +4,7 @@ import type { Student } from "@/data/student";
 import type { StudentInput } from "@/context/StudentsProvider";
 
 function mapStatus(status: string): Student["status"] {
-  const s = String(status).toLowerCase();
+  const s = status.toLowerCase();
   return s === "active" || s === "aktif" ? "Aktif" : "Tidak Aktif";
 }
 
@@ -22,34 +22,34 @@ function mapStudent(item: ApiStudent): Student {
 export async function getStudents(): Promise<Student[]> {
     const response = await apiRequest<ApiListResponse<ApiStudent>>("/students");
     return response.data.map(mapStudent);
-}
-
-function toApiBody(data: StudentInput) {
-  return {
-    nis: data.nis,
-    fullName: data.name,
-    className: data.kelas,
-    gender: data.gender,
-    status: data.status === "Aktif" ? "active" : "inactive",
+  }
+  
+  function toApiBody(data: StudentInput) {
+    return {
+      nis: data.nis,
+      fullName: data.name,
+      className: data.kelas,
+      gender: data.gender,
+      status: data.status === "Aktif" ? "active" : "inactive",
   };
 }
 
 export async function createStudent(data: StudentInput): Promise<Student> {
-  const res = await apiRequest<ApiSingleResponse<ApiStudent>>("/students", {
+  const response = await apiRequest<ApiSingleResponse<ApiStudent>>("/students", {
     method: "POST",
     body: toApiBody(data),
     token: getToken(),
   });
-  return mapStudent(res.data);
+  return mapStudent(response.data);
 }
 
 export async function updateStudentApi(id: number, data: StudentInput): Promise<Student> {
-  const res = await apiRequest<ApiSingleResponse<ApiStudent>>(`/students/${id}`, {
+  const response = await apiRequest<ApiSingleResponse<ApiStudent>>(`/students/${id}`, {
     method: "PUT",
     body: toApiBody(data),
     token: getToken(),
   });
-  return mapStudent(res.data);
+  return mapStudent(response.data);
 }
 
 export async function deleteStudentApi(id: number): Promise<void> {
