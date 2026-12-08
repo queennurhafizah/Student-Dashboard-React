@@ -120,10 +120,9 @@ export default function SettingsForm() {
           minute: "2-digit",
         }),
       );
-    } catch (err) {
-      console.error("GAGAL SIMPAN", err);
+    } catch (error) {
       setErrors({
-        form: err instanceof Error ? err.message : "Gagal menyimpan pengaturan",
+        form: error instanceof Error ? error.message : "Gagal menyimpan pengaturan",
       });
     }
   }
