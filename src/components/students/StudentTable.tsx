@@ -83,15 +83,15 @@ export default function StudentTable({
               fontSize: 12,
               fontWeight: 700,
               textTransform: "uppercase",
-              letterSpacing: "0.04",
+              letterSpacing: "0.04em",
               color: "#475569",
-              bgcolor: "f1f5f9",
+              bgcolor: "#f1f5f9",
               borderBottom: "2px solid #cbd5e1",
             },
           }}
         >
-          <TableRow className="student-table-head-row">
-            <TableCell align="center" className="col-no" sx={headCellSx}>
+          <TableRow>
+            <TableCell align="center" sx={headCellSx}>
               No
             </TableCell>
             <TableCell sx={headCellSx}>Nama</TableCell>
@@ -100,7 +100,7 @@ export default function StudentTable({
             <TableCell sx={headCellSx}>Jenis Kelamin</TableCell>
             <TableCell sx={headCellSx}>Status</TableCell>
             {showActions && (
-              <TableCell align="center" className="col-actions" sx={headCellSx}>
+              <TableCell align="center" sx={headCellSx}>
                 Aksi
               </TableCell>
             )}
@@ -130,12 +130,11 @@ export default function StudentTable({
                 hover
                 sx={{
                   "&:last-child td": { borderBottom: 0 },
-                  "&:hover td": { bgcolor: "f8fafc" },
+                  "&:hover td": { bgcolor: "#f8fafc" },
                 }}
               >
                 <TableCell
                   align="center"
-                  className="col-no"
                   sx={{
                     ...bodyCellSx,
                     width: 56,
@@ -197,7 +196,6 @@ export default function StudentTable({
                 {showActions && (
                   <TableCell
                     align="center"
-                    className="col-actions"
                     sx={bodyCellSx}
                   >
                     <Box
@@ -217,7 +215,6 @@ export default function StudentTable({
                             "&:hover": { bgcolor: "#e0e7ff" },
                           }}
                           size="small"
-                          className="student-edit-btn"
                           onClick={() => onEdit(student)}
                           aria-label={`Ubah data ${student.name}`}
                         >
@@ -234,7 +231,6 @@ export default function StudentTable({
                             "&:hover": { bgcolor: "#fee2e2" },
                           }}
                           size="small"
-                          className="student-delete-btn"
                           onClick={() => onDelete(student)}
                           aria-label={`Hapus data ${student.name}`}
                         >

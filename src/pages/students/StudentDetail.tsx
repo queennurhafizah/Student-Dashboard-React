@@ -31,7 +31,9 @@ function DetailItem({ icon, label, children }: DetailItemProps) {
         spacing={1}
         sx={{ alignItems: "center", color: "#64748b", mb: 0.75 }}
       >
-        <Box sx={{ display: "flex", color: "#94a3b8", "& svg": { fontSize: 18 } }}>
+        <Box
+          sx={{ display: "flex", color: "#94a3b8", "& svg": { fontSize: 18 } }}
+        >
           {icon}
         </Box>
         <Typography sx={{ fontSize: 14, fontWeight: 500, color: "#64748b" }}>
@@ -65,9 +67,13 @@ export default function StudentDetail() {
           <p className="not-found-text">
             Siswa dengan id {id} tidak ditemukan.
           </p>
-          <Link to="/students" className="dashboard-link">
+          <Button
+            component={Link}
+            to="/students"
+            sx={{ textTransform: "none", fontWeight: 600, color: "#4f46e5" }}
+          >
             Kembali ke Data Siswa
-          </Link>
+          </Button>
         </div>
       </section>
     );
