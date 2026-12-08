@@ -1,7 +1,7 @@
 const BASE_URL = import.meta.env.VITE_API_URL;
 
 if (!BASE_URL) {
-        throw new Error("VITE_API_BASE_URL belum terbaca. Pastikan file .env ada di root project dan server sudah di restart");
+        throw new Error("VITE_API_URL belum terbaca. Pastikan file .env ada di root project dan server sudah di restart");
     }
 
 export class ApiError extends Error {
@@ -32,8 +32,10 @@ export async function apiRequest<T>(
     if (body !== undefined) {
         headers["Content-Type"] = "application/json";
     }
-    if (token) {
-        headers["Authorization"] = `Bearer ${token}`;
+
+    const authToken = token !== undefined ? token : getToken();
+    if (authToken) {
+        headers["Authorization"] = `Bearer ${authToken}`;
     }
 
     const response = await fetch(`${BASE_URL}${path}`, {
@@ -43,12 +45,17 @@ export async function apiRequest<T>(
     });
 
     const text = await response.text();
-    const data = text ? JSON.parse(text) : undefined;
+    let data: any = undefined;
+    try {
+        data = text ? JSON.parse(text) : undefined;
+    } catch {
+        data = undefined;
+    }
 
     if (response.status === 401 && getToken()) {
         handleUnauthorized();
     }
-    
+
     if (!response.ok) {
         const message =
             (data && typeof data.message === "string" && data.message) || `Request gagal dengan status ${response.status}`;
