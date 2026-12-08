@@ -11,7 +11,6 @@ import "@/styles/layout.css";
 import "@/styles/sidebar.css";
 import "@/styles/navbar.css";
 import "@/styles/dashboard.css";
-import "@/styles/settings.css";
 import "@/styles/notFound.css";
 import "@/styles/studentDetail.css";
 import { AuthProvider } from "./context/AuthProvider";
