@@ -120,10 +120,8 @@ export default function StudentFormDialog({
     try {
       await onSave(cleaned);
       onClose();
-    } catch (err) {
-      setErrors({
-        nis: err instanceof Error ? err.message : "Gagal menyimpan data siswa",
-      });
+    } catch {
+      
     }
   }
 

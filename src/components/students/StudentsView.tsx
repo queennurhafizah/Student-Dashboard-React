@@ -13,6 +13,7 @@ import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import Typography from "@mui/material/Typography";
 import Chip from "@mui/material/Chip";
+import { Alert, Snackbar } from "@mui/material";
 
 export default function StudentsView() {
   const { students, addStudent, updateStudent, deleteStudent } = useStudents();
@@ -22,9 +23,9 @@ export default function StudentsView() {
   const [editingStudent, setEditingStudent] = useState<Student | null>(null);
   const [formKey, setFormKey] = useState(0);
   const [deleteTarget, setDeleteTarget] = useState<Student | null>(null);
-
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(5);
+  const [toast, setToast] = useState<string | null>(null);
 
   const filtered = filterStudents(students, query);
   const isFiltering = query.trim() !== "";
@@ -61,22 +62,32 @@ export default function StudentsView() {
   }
 
   async function handleSave(data: Parameters<typeof addStudent>[0]) {
-    if (editingStudent) {
-      await updateStudent(editingStudent.id, data);
-    } else {
-      await addStudent(data);
+    try {
+      if (editingStudent) {
+        await updateStudent(editingStudent.id, data);
+      } else {
+        await addStudent(data);
+      }
+      setDialogOpen(false);
+    } catch (error) {
+      setToast(
+        error instanceof Error ? error.message : "Gagal menyimpan data siswa",
+      );
+      throw error;
     }
   }
 
   async function handleConfirmDelete() {
-    if (deleteTarget) {
-      try {
-        await deleteStudent(deleteTarget.id);
-      } catch (err) {
-        console.error("GAGAL HAPUS", err);
-      }
+    if (!deleteTarget) return;
+    try {
+      await deleteStudent(deleteTarget.id);
+      setDeleteTarget(null);
+    } catch (error) {
+      setToast(
+        error instanceof Error ? error.message : "Gagal menghapus siswa",
+      );
+      setDeleteTarget(null);
     }
-    setDeleteTarget(null);
   }
 
   return (
@@ -216,6 +227,15 @@ export default function StudentsView() {
         onClose={() => setDeleteTarget(null)}
         onConfirm={handleConfirmDelete}
       />
+
+      <Snackbar
+        open={toast !== null}
+        autoHideDuration={3000}
+        onClose={() => setToast(null)}
+        anchorOrigin={{ vertical: "top", horizontal: "center" }}
+      >
+        <Alert severity="error" variant="filled" onClose={() => setToast(null)}>{toast}</Alert>
+      </Snackbar>
     </Card>
   );
 }
