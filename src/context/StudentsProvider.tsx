@@ -8,7 +8,7 @@ import {
   createStudent,
   updateStudentApi,
   deleteStudentApi,
-} from "@/api/student";
+} from "@/api/students";
 
 export type StudentInput = Omit<Student, "id">;
 
