@@ -14,13 +14,13 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 
 const headCellSx = {
-  px: { xs: 1.5, md: 2.5 },
-  py: { xs: 1.25, md: 1.5 },
+  px: { xs: 1.5, sm: 2.5 },
+  py: { xs: 1.25, sm: 1.5 },
 };
 
 const bodyCellSx = {
-  px: { xs: 1.5, md: 2.5 },
-  py: { xs: 1.5, md: 1.75 },
+  px: { xs: 1.5, sm: 2.5 },
+  py: { xs: 1.5, sm: 1.75 },
   fontSize: 14,
   color: "#334155",
   borderBottom: "1px solid #f1f5f9",
@@ -202,14 +202,14 @@ export default function StudentTable({
                       sx={{
                         display: "inline-flex",
                         alignItems: "center",
-                        gap: { xs: 1.5, md: 1 },
+                        gap: { xs: 1.5, sm: 1 },
                       }}
                     >
                       {onEdit && (
                         <IconButton
                           sx={{
-                            width: { xs: 36, md: 32 },
-                            height: { xs: 36, md: 32 },
+                            width: { xs: 36, sm: 32 },
+                            height: { xs: 36, sm: 32 },
                             color: "#4f46e5",
                             bgcolor: "#eef2ff",
                             "&:hover": { bgcolor: "#e0e7ff" },
@@ -224,8 +224,8 @@ export default function StudentTable({
                       {onDelete && (
                         <IconButton
                           sx={{
-                            width: { xs: 36, md: 32 },
-                            height: { xs: 36, md: 32 },
+                            width: { xs: 36, sm: 32 },
+                            height: { xs: 36, sm: 32 },
                             color: "#dc2626",
                             bgcolor: "#fef2f2",
                             "&:hover": { bgcolor: "#fee2e2" },

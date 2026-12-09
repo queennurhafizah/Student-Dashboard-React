@@ -19,6 +19,7 @@ import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
+import Stack from "@mui/material/Stack";
 
 export default function Dashboard() {
   const { students } = useStudents();
@@ -32,18 +33,60 @@ export default function Dashboard() {
   const inactiveStudents = students.filter((s) => s.status === "Tidak Aktif");
 
   return (
-    <section className="dashboard">
-      <div className="dashboard-greeting">
-        <span className="dashboard-badge">
-          {school.tahunAjaran} · Semester {school.semester}
-        </span>
-        <h2 className="dashboard-greeting-title">
+    <Stack component="section" spacing={3}>
+      <Box
+        sx={{
+          position: "relative",
+          overflow: "hidden",
+          px: { xs: 2.5, sm: 3.5 },
+          py: { xs: 2.25, sm: 3 },
+          borderRadius: { xs: "16px", sm: "20px" },
+          background:
+            "linear-gradient(135deg, #4f46e5 0%, #6366f1 60%, #818cf8 100%)",
+          boxShadow: "0 10px 30px rgba(79, 70, 229, 0.2)",
+          color: "#ffffff",
+          "&::after": {
+            content: '""',
+            position: "absolute",
+            top: -48,
+            right: -48,
+            width: 180,
+            height: 180,
+            borderRadius: "50%",
+            bgcolor: "rgba(255, 255, 255, 0.12)",
+            pointerEvents: "none",
+          },
+          "& > *": { position: "relative", zIndex: 1 },
+        }}
+      >
+        <Chip
+          size="small"
+          label={`${school.tahunAjaran} · Semester ${school.semester}`}
+          sx={{
+            mb: 1.25,
+            fontSize: 12,
+            fontWeight: 600,
+            bgcolor: "rgba(255, 255, 255, 0.18)",
+            color: "#ffffff",
+            borderRadius: "999px",
+          }}
+        />
+        <Typography
+          component="h2"
+          sx={{
+            fontSize: { xs: 20, sm: 24 },
+            fontWeight: 700,
+            color: "#ffffff",
+          }}
+        >
           Selamat datang, {user.nama}
-        </h2>
-        <p className="dashboard-greeting-text">
+        </Typography>
+        <Typography
+          sx={{ mt: 0.75, fontSize: 14, color: "rgba(255, 255, 255, 0.85)" }}
+        >
           Berikut ringkasan data siswa {school.namaSekolah} saat ini.
-        </p>
-      </div>
+        </Typography>
+      </Box>
 
       <Box
         sx={{
@@ -88,7 +131,7 @@ export default function Dashboard() {
           display: "grid",
           gridTemplateColumns: {
             xs: "minmax(0, 1fr)",
-            md: "minmax(0, 1.6fr) minmax(0, 1fr)",
+            sm: "minmax(0, 1.6fr) minmax(0, 1fr)",
           },
           gap: 2.5,
           alignItems: "stretch",
@@ -150,7 +193,7 @@ export default function Dashboard() {
                       sx={{
                         width: i === 0 ? 56 : undefined,
                         py: 1.5,
-                        px: { xs: 1.5, md: 2 },
+                        px: { xs: 1.5, sm: 2 },
                         fontSize: 12,
                         fontWeight: 700,
                         textTransform: "uppercase",
@@ -193,7 +236,7 @@ export default function Dashboard() {
                       </TableCell>
                       <TableCell
                         sx={{
-                          px: { xs: 1.5, md: 2 },
+                          px: { xs: 1.5, sm: 2 },
                           py: 2,
                           fontSize: 14,
                           fontWeight: 600,
@@ -205,7 +248,7 @@ export default function Dashboard() {
                       </TableCell>
                       <TableCell
                         sx={{
-                          px: { xs: 1.5, md: 2 },
+                          px: { xs: 1.5, sm: 2 },
                           py: 2,
                           fontSize: 14,
                           color: "#475569",
@@ -216,7 +259,7 @@ export default function Dashboard() {
                       </TableCell>
                       <TableCell
                         sx={{
-                          px: { xs: 1.5, md: 2 },
+                          px: { xs: 1.5, sm: 2 },
                           py: 2,
                           fontSize: 15,
                           borderBottom: "1px solid #f1f5f9",
@@ -234,7 +277,7 @@ export default function Dashboard() {
                       </TableCell>
                       <TableCell
                         sx={{
-                          px: { xs: 1.5, md: 2 },
+                          px: { xs: 1.5, sm: 2 },
                           py: 2,
                           borderBottom: "1px solid #f1f5f9",
                         }}
@@ -253,7 +296,7 @@ export default function Dashboard() {
                       </TableCell>
                       <TableCell
                         sx={{
-                          px: { xs: 1.5, md: 2 },
+                          px: { xs: 1.5, sm: 2 },
                           py: 2,
                           borderBottom: "1px solid #f1f5f9",
                         }}
@@ -281,7 +324,7 @@ export default function Dashboard() {
             sx={{
               display: "flex",
               justifyContent: "flex-end",
-              px: { xs: 2, md: 2.5 },
+              px: { xs: 2, sm: 2.5 },
               py: 1.5,
               borderTop: "1px solid #e2e8f0",
             }}
@@ -307,6 +350,6 @@ export default function Dashboard() {
 
         <InactiveStudents students={inactiveStudents} />
       </Box>
-    </section>
+    </Stack>
   );
 }

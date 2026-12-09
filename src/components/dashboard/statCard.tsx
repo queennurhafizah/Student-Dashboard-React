@@ -30,8 +30,8 @@ export default function StatCard({
       sx={{
         display: "flex",
         alignItems: "center",
-        gap: { xs: 1.5, md: 2 },
-        p: { xs: 1.75, md: 2.5 },
+        gap: { xs: 1.5, sm: 2 },
+        p: { xs: 1.75, sm: 2.5 },
         minWidth: 0,
         border: "1px solid #e2e8f0",
         borderRadius: "16px",
@@ -61,13 +61,13 @@ export default function StatCard({
           alignItems: "center",
           justifyContent: "center",
           flexShrink: 0,
-          width: { xs: 40, md: 48 },
-          height: { xs: 40, md: 48 },
-          borderRadius: { xs: "12px", md: "14px" },
+          width: { xs: 40, sm: 48 },
+          height: { xs: 40, sm: 48 },
+          borderRadius: { xs: "12px", sm: "14px" },
           bgcolor: palette.bg,
           color: palette.color,
           transition: "transform 0.2s ease",
-          "& svg": { fontSize: { xs: 20, md: 24 } },
+          "& svg": { fontSize: { xs: 20, sm: 24 } },
         }}
       >
         {icon}
@@ -76,7 +76,7 @@ export default function StatCard({
       <Box sx={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
         <Typography
           sx={{
-            fontSize: { xs: 22, md: 26 },
+            fontSize: { xs: 22, sm: 26 },
             fontWeight: 700,
             lineHeight: 1.1,
             color: "#0f172a",
@@ -87,9 +87,9 @@ export default function StatCard({
         <Typography
           sx={{
             mt: 0.5,
-            fontSize: { xs: 12, md: 13 },
+            fontSize: { xs: 12, sm: 13 },
             color: "#64748b",
-            whiteSpace: { xs: "normal", md: "nowrap" },
+            whiteSpace: { xs: "normal", sm: "nowrap" },
           }}
         >
           {title}

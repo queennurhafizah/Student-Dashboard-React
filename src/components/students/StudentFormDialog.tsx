@@ -147,7 +147,7 @@ export default function StudentFormDialog({
           {isEdit ? "Ubah Siswa" : "Tambah Siswa"}
         </DialogTitle>
 
-        <DialogContent sx={{ pt: 1, pb: 2.5, px: { xs: 2, md: 3 } }}>
+        <DialogContent sx={{ pt: 1, pb: 2.5, px: { xs: 2, sm: 3 } }}>
           <DialogContentText sx={{ mb: 2.5, fontSize: 13, color: "#64748b" }}>
             {isEdit
               ? "Perbarui data siswa. Field bertanda * wajib diisi."
@@ -219,21 +219,21 @@ export default function StudentFormDialog({
 
         <DialogActions
           sx={{
-            px: { xs: 2, md: 3 },
-            pb: { xs: 2, md: 2.5 },
-            pt: { xs: 1.5, md: 2 },
+            px: { xs: 2, sm: 3 },
+            pb: { xs: 2, sm: 2.5 },
+            pt: { xs: 1.5, sm: 2 },
             gap: 1.5,
-            flexDirection: { xs: "column-reverse", md: "row" },
-            alignItems: { xs: "stretch", md: "center" },
+            flexDirection: { xs: "column-reverse", sm: "row" },
+            alignItems: { xs: "stretch", sm: "center" },
           }}
         >
-          <Button onClick={onClose} sx={{ width: { xs: "100%", md: "auto" } }}>
+          <Button onClick={onClose} sx={{ width: { xs: "100%", sm: "auto" } }}>
             Batal
           </Button>
           <Button
             type="submit"
             variant="contained"
-            sx={{ width: { xs: "100%", md: "auto" } }}
+            sx={{ width: { xs: "100%", sm: "auto" } }}
           >
             Simpan
           </Button>

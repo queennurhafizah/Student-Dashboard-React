@@ -14,7 +14,7 @@ import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
 import WcOutlinedIcon from "@mui/icons-material/WcOutlined";
 import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
 import { useStudents } from "@/context/StudentsProvider";
-import StudentFormDialog from "@/components/students/StudentFormDialog";
+import StudentFormdialog from "@/components/students/StudentFormDialog";
 import { genderLabel } from "@/lib/filterStudents";
 
 type DetailItemProps = {
@@ -46,7 +46,7 @@ function DetailItem({ icon, label, children }: DetailItemProps) {
 }
 
 const valueSx = {
-  fontSize: { xs: 16, md: 18 },
+  fontSize: { xs: 16, sm: 18 },
   fontWeight: 700,
   color: "#0f172a",
   overflowWrap: "anywhere",
@@ -106,7 +106,7 @@ export default function StudentDetail() {
 
       <Card
         sx={{
-          p: { xs: 2.5, md: 4 },
+          p: { xs: 2.5, sm: 4 },
           border: "1px solid #e2e8f0",
           borderRadius: "16px",
           boxShadow: "0 1px 2px rgba(15, 23, 42, 0.04)",
@@ -119,8 +119,8 @@ export default function StudentDetail() {
               xs: "minmax(0, 1fr)",
               sm: "repeat(2, minmax(0, 1fr))",
             },
-            rowGap: { xs: 2.5, md: 3.5 },
-            columnGap: { xs: 0, md: 6 },
+            rowGap: { xs: 2.5, sm: 3.5 },
+            columnGap: { xs: 0, sm: 6 },
           }}
         >
           <DetailItem icon={<PersonOutlinedIcon />} label="Nama Lengkap">
@@ -196,7 +196,7 @@ export default function StudentDetail() {
         </Button>
       </Box>
 
-      <StudentFormDialog
+      <StudentFormdialog
         key={formKey}
         open={dialogOpen}
         student={student}
