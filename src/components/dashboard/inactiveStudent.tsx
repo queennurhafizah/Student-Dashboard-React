@@ -43,10 +43,13 @@ export default function InactiveStudents({ students }: InactiveStudentsProps) {
           borderBottom: "1px solid #e2e8f0",
         }}
       >
-        <Typography component="h3" sx={{ fontSize: 15, fontWeight: 700, color: "#0f172a" }}>
+        <Typography
+          component="h3"
+          sx={{ fontSize: 17, fontWeight: 700, color: "#0f172a" }}
+        >
           Siswa Tidak Aktif
         </Typography>
-        <Typography sx={{ fontSize: 12, fontWeight: 600, color: "#64748b" }}>
+        <Typography sx={{ fontSize: 14, fontWeight: 600, color: "#64748b" }}>
           {students.length} siswa
         </Typography>
       </Box>
@@ -60,29 +63,72 @@ export default function InactiveStudents({ students }: InactiveStudentsProps) {
           <Table size="small" sx={{ minWidth: 320 }}>
             <TableHead>
               <TableRow>
-                <TableCell sx={{ ...cellSx, fontWeight: 700, color: "#64748b", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+                <TableCell
+                  sx={{
+                    ...cellSx,
+                    fontWeight: 700,
+                    color: "#64748b",
+                    fontSize: 12,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.04em",
+                    py: 1.5,
+                  }}
+                >
                   Nama
                 </TableCell>
-                <TableCell sx={{ ...cellSx, fontWeight: 700, color: "#64748b", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+                <TableCell
+                  sx={{
+                    ...cellSx,
+                    fontWeight: 700,
+                    color: "#64748b",
+                    fontSize: 12,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.04em",
+                  }}
+                >
                   NIS
                 </TableCell>
-                <TableCell sx={{ ...cellSx, fontWeight: 700, color: "#64748b", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+                <TableCell
+                  sx={{
+                    ...cellSx,
+                    fontWeight: 700,
+                    color: "#64748b",
+                    fontSize: 12,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.04em",
+                  }}
+                >
                   Kelas
                 </TableCell>
-                <TableCell align="right" sx={{ ...cellSx, fontWeight: 700, color: "#64748b", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+                <TableCell
+                  sx={{
+                    ...cellSx,
+                    fontWeight: 700,
+                    color: "#64748b",
+                    fontSize: 12,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.04em",
+                  }}
+                >
                   Status
                 </TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {students.map((student) => (
-                <TableRow key={student.id} hover sx={{ "&:last-child td": { borderBottom: 0 } }}>
-                  <TableCell sx={{ ...cellSx, fontWeight: 600, color: "#0f172a" }}>
+                <TableRow
+                  key={student.id}
+                  hover
+                  sx={{ "&:last-child td": { borderBottom: 0 } }}
+                >
+                  <TableCell
+                    sx={{ ...cellSx, fontWeight: 600, color: "#0f172a" }}
+                  >
                     {student.name}
                   </TableCell>
                   <TableCell sx={cellSx}>{student.nis}</TableCell>
                   <TableCell sx={cellSx}>{student.kelas}</TableCell>
-                  <TableCell align="right" sx={cellSx}>
+                  <TableCell sx={cellSx}>
                     <Chip
                       label="Tidak Aktif"
                       size="small"
