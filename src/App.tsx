@@ -12,11 +12,20 @@ const StudentDetail = lazy(() => import("@/pages/students/StudentDetail"));
 const Settings = lazy(() => import("@/pages/Settings"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
+import Box from "@mui/material/Box";
+
 function PageLoader() {
   return (
-    <div className="page-loader">
+    <Box
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        minHeight: 240,
+      }}
+    >
       <CircularProgress size={32} />
-    </div>
+    </Box>
   );
 }
 

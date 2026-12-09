@@ -10,8 +10,6 @@ import "./index.css";
 import "@/styles/layout.css";
 import "@/styles/sidebar.css";
 import "@/styles/navbar.css";
-import "@/styles/notFound.css";
-import "@/styles/studentDetail.css";
 import { AuthProvider } from "./context/AuthProvider";
 
 createRoot(document.getElementById("root")!).render(
