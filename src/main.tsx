@@ -9,7 +9,6 @@ import App from "./App";
 import "./index.css";
 import "@/styles/layout.css";
 import "@/styles/sidebar.css";
-import "@/styles/navbar.css";
 import { AuthProvider } from "./context/AuthProvider";
 
 createRoot(document.getElementById("root")!).render(
