@@ -115,7 +115,7 @@ export default function Dashboard() {
           >
             <Typography
               component="h3"
-              sx={{ fontSize: 15, fontWeight: 700, color: "#0f172a" }}
+              sx={{ fontSize: 17, fontWeight: 700, color: "#0f172a" }}
             >
               5 Siswa Teratas
             </Typography>
@@ -146,12 +146,12 @@ export default function Dashboard() {
                   ].map((head, i) => (
                     <TableCell
                       key={head}
-                      align={i === 0 ? "center" : i === 5 ? "right" : "left"}
+                      align={i === 0 ? "center" : i === 6 ? "right" : "left"}
                       sx={{
                         width: i === 0 ? 56 : undefined,
                         py: 1.5,
                         px: { xs: 1.5, md: 2 },
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: 700,
                         textTransform: "uppercase",
                         letterSpacing: "0.04em",
@@ -182,8 +182,8 @@ export default function Dashboard() {
                         sx={{
                           width: 56,
                           px: 1.5,
-                          py: 1.5,
-                          fontSize: 13,
+                          py: 2,
+                          fontSize: 14,
                           fontWeight: 600,
                           color: "#94a3b8",
                           borderBottom: "1px solid #f1f5f9",
@@ -194,7 +194,7 @@ export default function Dashboard() {
                       <TableCell
                         sx={{
                           px: { xs: 1.5, md: 2 },
-                          py: 1.5,
+                          py: 2,
                           fontSize: 14,
                           fontWeight: 600,
                           color: "#0f172a",
@@ -206,8 +206,8 @@ export default function Dashboard() {
                       <TableCell
                         sx={{
                           px: { xs: 1.5, md: 2 },
-                          py: 1.5,
-                          fontSize: 13,
+                          py: 2,
+                          fontSize: 14,
                           color: "#475569",
                           borderBottom: "1px solid #f1f5f9",
                         }}
@@ -217,7 +217,8 @@ export default function Dashboard() {
                       <TableCell
                         sx={{
                           px: { xs: 1.5, md: 2 },
-                          py: 1.5,
+                          py: 2,
+                          fontSize: 15,
                           borderBottom: "1px solid #f1f5f9",
                         }}
                       >
@@ -225,10 +226,8 @@ export default function Dashboard() {
                           label={student.kelas}
                           size="small"
                           sx={{
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: 600,
-                            borderRadius: "8px",
-                            bgcolor: "#f1f5f9",
                             color: "#0f172a",
                           }}
                         />
@@ -236,7 +235,7 @@ export default function Dashboard() {
                       <TableCell
                         sx={{
                           px: { xs: 1.5, md: 2 },
-                          py: 1.5,
+                          py: 2,
                           borderBottom: "1px solid #f1f5f9",
                         }}
                       >
@@ -244,7 +243,7 @@ export default function Dashboard() {
                           label={isLaki ? "Laki-laki" : "Perempuan"}
                           size="small"
                           sx={{
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: 600,
                             borderRadius: "999px",
                             bgcolor: isLaki ? "#dbeafe" : "#fce7f3",
@@ -253,10 +252,9 @@ export default function Dashboard() {
                         />
                       </TableCell>
                       <TableCell
-                        align="right"
                         sx={{
                           px: { xs: 1.5, md: 2 },
-                          py: 1.5,
+                          py: 2,
                           borderBottom: "1px solid #f1f5f9",
                         }}
                       >
@@ -264,7 +262,7 @@ export default function Dashboard() {
                           label={student.status}
                           size="small"
                           sx={{
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: 600,
                             borderRadius: "999px",
                             bgcolor: isAktif ? "#56c780" : "#ef4444",
