@@ -14,7 +14,7 @@ import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
 import WcOutlinedIcon from "@mui/icons-material/WcOutlined";
 import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
 import { useStudents } from "@/context/StudentsProvider";
-import StudentFormDialog from "@/components/students/StudentFormDialog";
+import StudentFormdialog from "@/components/students/StudentFormDialog";
 import { genderLabel } from "@/lib/filterStudents";
 
 type DetailItemProps = {
@@ -31,7 +31,9 @@ function DetailItem({ icon, label, children }: DetailItemProps) {
         spacing={1}
         sx={{ alignItems: "center", color: "#64748b", mb: 0.75 }}
       >
-        <Box sx={{ display: "flex", color: "#94a3b8", "& svg": { fontSize: 18 } }}>
+        <Box
+          sx={{ display: "flex", color: "#94a3b8", "& svg": { fontSize: 18 } }}
+        >
           {icon}
         </Box>
         <Typography sx={{ fontSize: 14, fontWeight: 500, color: "#64748b" }}>
@@ -44,7 +46,7 @@ function DetailItem({ icon, label, children }: DetailItemProps) {
 }
 
 const valueSx = {
-  fontSize: { xs: 16, md: 18 },
+  fontSize: { xs: 16, sm: 18 },
   fontWeight: 700,
   color: "#0f172a",
   overflowWrap: "anywhere",
@@ -60,16 +62,35 @@ export default function StudentDetail() {
 
   if (!student) {
     return (
-      <section className="students-card not-found">
-        <div className="not-found-body">
-          <p className="not-found-text">
+      <Card
+        sx={{
+          border: "1px solid #e2e8f0",
+          borderRadius: "16px",
+          boxShadow: "0 1px 2px rgba(15, 23, 42, 0.04)",
+        }}
+      >
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 1.5,
+            p: 4,
+            textAlign: "center",
+          }}
+        >
+          <Typography sx={{ fontSize: 14, color: "#64748b" }}>
             Siswa dengan id {id} tidak ditemukan.
-          </p>
-          <Link to="/students" className="dashboard-link">
+          </Typography>
+          <Button
+            component={Link}
+            to="/students"
+            sx={{ textTransform: "none", fontWeight: 600, color: "#4f46e5" }}
+          >
             Kembali ke Data Siswa
-          </Link>
-        </div>
-      </section>
+          </Button>
+        </Box>
+      </Card>
     );
   }
 
@@ -90,17 +111,78 @@ export default function StudentDetail() {
 
   return (
     <Stack spacing={3}>
-      <section className="student-detail-greeting">
-        <p className="student-detail-intro">
+      <Box
+        sx={{
+          position: "relative",
+          overflow: "hidden",
+          px: { xs: 2.5, md: 4 },
+          py: { xs: 3.5, md: 4.5 },
+          borderRadius: "16px",
+          background:
+            "radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px) 0 0 / 18px 18px, linear-gradient(135deg, #3730a3 0%, #4f46e5 45%, #6366f1 75%, #a5b4fc 100%)",
+          boxShadow: "0 12px 32px rgba(79, 70, 229, 0.25)",
+          textAlign: "center",
+          "&::before": {
+            content: '""',
+            position: "absolute",
+            inset: 0,
+            background:
+              "linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 60%)",
+            pointerEvents: "none",
+          },
+          "&::after": {
+            content: '""',
+            position: "absolute",
+            top: -70,
+            right: -40,
+            width: 220,
+            height: 220,
+            borderRadius: "50%",
+            bgcolor: "rgba(255, 255, 255, 0.14)",
+            filter: "blur(6px)",
+            pointerEvents: "none",
+          },
+        }}
+      >
+        <Typography
+          component="p"
+          sx={{
+            position: "relative",
+            zIndex: 1,
+            maxWidth: 700,
+            mx: "auto",
+            fontFamily: '"Plus Jakarta Sans", Arial, Helvetica, sans-serif',
+            fontSize: { xs: 16, md: 20 },
+            fontWeight: 600,
+            lineHeight: { xs: 1.7, md: 1.75 },
+            letterSpacing: { xs: "0.01em", md: "0.11em" },
+            color: "#ffffff",
+            "& strong": {
+              fontWeight: 900,
+              textShadow: "0 0 18px rgba(255, 255, 255, 0.45)",
+            },
+          }}
+        >
           Kelola dan perbarui informasi profil serta status akademik{" "}
           <strong>siswa</strong> dengan <strong>mudah</strong> di sini.
-        </p>
-        <span className="student-detail-divider" />
-      </section>
+        </Typography>
+        <Box
+          sx={{
+            position: "relative",
+            zIndex: 1,
+            width: 56,
+            height: 3,
+            mt: 2.25,
+            mx: "auto",
+            borderRadius: "999px",
+            bgcolor: "rgba(255, 255, 255, 0.6)",
+          }}
+        />
+      </Box>
 
       <Card
         sx={{
-          p: { xs: 2.5, md: 4 },
+          p: { xs: 2.5, sm: 4 },
           border: "1px solid #e2e8f0",
           borderRadius: "16px",
           boxShadow: "0 1px 2px rgba(15, 23, 42, 0.04)",
@@ -113,8 +195,8 @@ export default function StudentDetail() {
               xs: "minmax(0, 1fr)",
               sm: "repeat(2, minmax(0, 1fr))",
             },
-            rowGap: { xs: 2.5, md: 3.5 },
-            columnGap: { xs: 0, md: 6 },
+            rowGap: { xs: 2.5, sm: 3.5 },
+            columnGap: { xs: 0, sm: 6 },
           }}
         >
           <DetailItem icon={<PersonOutlinedIcon />} label="Nama Lengkap">
@@ -190,7 +272,7 @@ export default function StudentDetail() {
         </Button>
       </Box>
 
-      <StudentFormDialog
+      <StudentFormdialog
         key={formKey}
         open={dialogOpen}
         student={student}

@@ -14,13 +14,13 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 
 const headCellSx = {
-  px: { xs: 1.5, md: 2.5 },
-  py: { xs: 1.25, md: 1.5 },
+  px: { xs: 1.5, sm: 2.5 },
+  py: { xs: 1.25, sm: 1.5 },
 };
 
 const bodyCellSx = {
-  px: { xs: 1.5, md: 2.5 },
-  py: { xs: 1.5, md: 1.75 },
+  px: { xs: 1.5, sm: 2.5 },
+  py: { xs: 1.5, sm: 1.75 },
   fontSize: 14,
   color: "#334155",
   borderBottom: "1px solid #f1f5f9",
@@ -83,15 +83,15 @@ export default function StudentTable({
               fontSize: 12,
               fontWeight: 700,
               textTransform: "uppercase",
-              letterSpacing: "0.04",
+              letterSpacing: "0.04em",
               color: "#475569",
-              bgcolor: "f1f5f9",
+              bgcolor: "#f1f5f9",
               borderBottom: "2px solid #cbd5e1",
             },
           }}
         >
-          <TableRow className="student-table-head-row">
-            <TableCell align="center" className="col-no" sx={headCellSx}>
+          <TableRow>
+            <TableCell align="center" sx={headCellSx}>
               No
             </TableCell>
             <TableCell sx={headCellSx}>Nama</TableCell>
@@ -100,7 +100,7 @@ export default function StudentTable({
             <TableCell sx={headCellSx}>Jenis Kelamin</TableCell>
             <TableCell sx={headCellSx}>Status</TableCell>
             {showActions && (
-              <TableCell align="center" className="col-actions" sx={headCellSx}>
+              <TableCell align="center" sx={headCellSx}>
                 Aksi
               </TableCell>
             )}
@@ -130,12 +130,11 @@ export default function StudentTable({
                 hover
                 sx={{
                   "&:last-child td": { borderBottom: 0 },
-                  "&:hover td": { bgcolor: "f8fafc" },
+                  "&:hover td": { bgcolor: "#f8fafc" },
                 }}
               >
                 <TableCell
                   align="center"
-                  className="col-no"
                   sx={{
                     ...bodyCellSx,
                     width: 56,
@@ -197,27 +196,25 @@ export default function StudentTable({
                 {showActions && (
                   <TableCell
                     align="center"
-                    className="col-actions"
                     sx={bodyCellSx}
                   >
                     <Box
                       sx={{
                         display: "inline-flex",
                         alignItems: "center",
-                        gap: { xs: 1.5, md: 1 },
+                        gap: { xs: 1.5, sm: 1 },
                       }}
                     >
                       {onEdit && (
                         <IconButton
                           sx={{
-                            width: { xs: 36, md: 32 },
-                            height: { xs: 36, md: 32 },
+                            width: { xs: 36, sm: 32 },
+                            height: { xs: 36, sm: 32 },
                             color: "#4f46e5",
                             bgcolor: "#eef2ff",
                             "&:hover": { bgcolor: "#e0e7ff" },
                           }}
                           size="small"
-                          className="student-edit-btn"
                           onClick={() => onEdit(student)}
                           aria-label={`Ubah data ${student.name}`}
                         >
@@ -227,14 +224,13 @@ export default function StudentTable({
                       {onDelete && (
                         <IconButton
                           sx={{
-                            width: { xs: 36, md: 32 },
-                            height: { xs: 36, md: 32 },
+                            width: { xs: 36, sm: 32 },
+                            height: { xs: 36, sm: 32 },
                             color: "#dc2626",
                             bgcolor: "#fef2f2",
                             "&:hover": { bgcolor: "#fee2e2" },
                           }}
                           size="small"
-                          className="student-delete-btn"
                           onClick={() => onDelete(student)}
                           aria-label={`Hapus data ${student.name}`}
                         >

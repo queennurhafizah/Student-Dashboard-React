@@ -5,11 +5,21 @@ import FemaleOutlinedIcon from "@mui/icons-material/FemaleOutlined";
 import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
 import StatCard from "@/components/dashboard/StatCard";
 import InactiveStudents from "@/components/dashboard/InactiveStudent";
-import StudentTable from "@/components/students/StudentTable";
 import { countByGender } from "@/lib/filterStudents";
 import { useStudents } from "@/context/StudentsProvider";
 import { useSettings } from "@/context/SettingsProvider";
 import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Card from "@mui/material/Card";
+import Typography from "@mui/material/Typography";
+import Chip from "@mui/material/Chip";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import Stack from "@mui/material/Stack";
 
 export default function Dashboard() {
   const { students } = useStudents();
@@ -23,18 +33,60 @@ export default function Dashboard() {
   const inactiveStudents = students.filter((s) => s.status === "Tidak Aktif");
 
   return (
-    <section className="dashboard">
-      <div className="dashboard-greeting">
-        <span className="dashboard-badge">
-          {school.tahunAjaran} · Semester {school.semester}
-        </span>
-        <h2 className="dashboard-greeting-title">
+    <Stack component="section" spacing={3}>
+      <Box
+        sx={{
+          position: "relative",
+          overflow: "hidden",
+          px: { xs: 2.5, sm: 3.5 },
+          py: { xs: 2.25, sm: 3 },
+          borderRadius: { xs: "16px", sm: "20px" },
+          background:
+            "linear-gradient(135deg, #4f46e5 0%, #6366f1 60%, #818cf8 100%)",
+          boxShadow: "0 10px 30px rgba(79, 70, 229, 0.2)",
+          color: "#ffffff",
+          "&::after": {
+            content: '""',
+            position: "absolute",
+            top: -48,
+            right: -48,
+            width: 180,
+            height: 180,
+            borderRadius: "50%",
+            bgcolor: "rgba(255, 255, 255, 0.12)",
+            pointerEvents: "none",
+          },
+          "& > *": { position: "relative", zIndex: 1 },
+        }}
+      >
+        <Chip
+          size="small"
+          label={`${school.tahunAjaran} · Semester ${school.semester}`}
+          sx={{
+            mb: 1.25,
+            fontSize: 12,
+            fontWeight: 600,
+            bgcolor: "rgba(255, 255, 255, 0.18)",
+            color: "#ffffff",
+            borderRadius: "999px",
+          }}
+        />
+        <Typography
+          component="h2"
+          sx={{
+            fontSize: { xs: 20, sm: 24 },
+            fontWeight: 700,
+            color: "#ffffff",
+          }}
+        >
           Selamat datang, {user.nama}
-        </h2>
-        <p className="dashboard-greeting-text">
+        </Typography>
+        <Typography
+          sx={{ mt: 0.75, fontSize: 14, color: "rgba(255, 255, 255, 0.85)" }}
+        >
           Berikut ringkasan data siswa {school.namaSekolah} saat ini.
-        </p>
-      </div>
+        </Typography>
+      </Box>
 
       <Box
         sx={{
@@ -79,28 +131,225 @@ export default function Dashboard() {
           display: "grid",
           gridTemplateColumns: {
             xs: "minmax(0, 1fr)",
-            md: "minmax(0, 1.6fr) minmax(0, 1fr)",
+            sm: "minmax(0, 1.6fr) minmax(0, 1fr)",
           },
           gap: 2.5,
-          alignItems: "start",
-        }}>
-        <section className="students-card">
-          <div className="students-card-header">
-            <h3 className="students-card-title">5 Siswa Teratas</h3>
-            <span className="students-card-count">Cuplikan</span>
-          </div>
+          alignItems: "stretch",
+        }}
+      >
+        <Card
+          sx={{
+            border: "1px solid #e2e8f0",
+            borderRadius: "16px",
+            boxShadow: "0 1px 2px rgba(15, 23, 42, 0.04)",
+            overflow: "hidden",
+          }}
+        >
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 1.5,
+              px: { xs: 2, md: 2.5 },
+              py: 2,
+              borderBottom: "1px solid #e2e8f0",
+            }}
+          >
+            <Typography
+              component="h3"
+              sx={{ fontSize: 17, fontWeight: 700, color: "#0f172a" }}
+            >
+              5 Siswa Teratas
+            </Typography>
+            <Chip
+              size="small"
+              label="Cuplikan"
+              sx={{
+                fontSize: 12,
+                fontWeight: 600,
+                bgcolor: "#eef2ff",
+                color: "#4f46e5",
+                borderRadius: "999px",
+              }}
+            />
+          </Box>
 
-          <StudentTable students={topStudents} />
+          <TableContainer sx={{ overflowX: "auto" }}>
+            <Table sx={{ minWidth: 560 }}>
+              <TableHead>
+                <TableRow sx={{ bgcolor: "#f8fafc" }}>
+                  {[
+                    "No",
+                    "Nama",
+                    "NIS",
+                    "Kelas",
+                    "Jenis Kelamin",
+                    "Status",
+                  ].map((head, i) => (
+                    <TableCell
+                      key={head}
+                      align={i === 0 ? "center" : i === 6 ? "right" : "left"}
+                      sx={{
+                        width: i === 0 ? 56 : undefined,
+                        py: 1.5,
+                        px: { xs: 1.5, sm: 2 },
+                        fontSize: 12,
+                        fontWeight: 700,
+                        textTransform: "uppercase",
+                        letterSpacing: "0.04em",
+                        color: "#64748b",
+                        borderBottom: "1px solid #e2e8f0",
+                      }}
+                    >
+                      {head}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {topStudents.map((student, index) => {
+                  const isAktif = student.status === "Aktif";
+                  const isLaki = student.gender === "L";
+                  return (
+                    <TableRow
+                      key={student.id}
+                      hover
+                      sx={{
+                        bgcolor: index % 2 === 1 ? "#fafbfc" : "transparent",
+                        "&:last-child td": { borderBottom: 0 },
+                      }}
+                    >
+                      <TableCell
+                        align="center"
+                        sx={{
+                          width: 56,
+                          px: 1.5,
+                          py: 2,
+                          fontSize: 14,
+                          fontWeight: 600,
+                          color: "#94a3b8",
+                          borderBottom: "1px solid #f1f5f9",
+                        }}
+                      >
+                        {index + 1}
+                      </TableCell>
+                      <TableCell
+                        sx={{
+                          px: { xs: 1.5, sm: 2 },
+                          py: 2,
+                          fontSize: 14,
+                          fontWeight: 600,
+                          color: "#0f172a",
+                          borderBottom: "1px solid #f1f5f9",
+                        }}
+                      >
+                        {student.name}
+                      </TableCell>
+                      <TableCell
+                        sx={{
+                          px: { xs: 1.5, sm: 2 },
+                          py: 2,
+                          fontSize: 14,
+                          color: "#475569",
+                          borderBottom: "1px solid #f1f5f9",
+                        }}
+                      >
+                        {student.nis}
+                      </TableCell>
+                      <TableCell
+                        sx={{
+                          px: { xs: 1.5, sm: 2 },
+                          py: 2,
+                          fontSize: 15,
+                          borderBottom: "1px solid #f1f5f9",
+                        }}
+                      >
+                        <Chip
+                          label={student.kelas}
+                          size="small"
+                          sx={{
+                            fontSize: 14,
+                            fontWeight: 600,
+                            color: "#0f172a",
+                          }}
+                        />
+                      </TableCell>
+                      <TableCell
+                        sx={{
+                          px: { xs: 1.5, sm: 2 },
+                          py: 2,
+                          borderBottom: "1px solid #f1f5f9",
+                        }}
+                      >
+                        <Chip
+                          label={isLaki ? "Laki-laki" : "Perempuan"}
+                          size="small"
+                          sx={{
+                            fontSize: 14,
+                            fontWeight: 600,
+                            borderRadius: "999px",
+                            bgcolor: isLaki ? "#dbeafe" : "#fce7f3",
+                            color: isLaki ? "#1d4ed8" : "#cc3976",
+                          }}
+                        />
+                      </TableCell>
+                      <TableCell
+                        sx={{
+                          px: { xs: 1.5, sm: 2 },
+                          py: 2,
+                          borderBottom: "1px solid #f1f5f9",
+                        }}
+                      >
+                        <Chip
+                          label={student.status}
+                          size="small"
+                          sx={{
+                            fontSize: 14,
+                            fontWeight: 600,
+                            borderRadius: "999px",
+                            bgcolor: isAktif ? "#56c780" : "#ef4444",
+                            color: "#ffffff",
+                          }}
+                        />
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          </TableContainer>
 
-          <div className="dashboard-section-footer">
-            <Link to="/students" className="dashboard-link">
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "flex-end",
+              px: { xs: 2, sm: 2.5 },
+              py: 1.5,
+              borderTop: "1px solid #e2e8f0",
+            }}
+          >
+            <Button
+              component={Link}
+              to="/students"
+              sx={{
+                textTransform: "none",
+                fontWeight: 600,
+                fontSize: 14,
+                color: "#4f46e5",
+                "&:hover": {
+                  textDecoration: "underline",
+                  bgcolor: "transparent",
+                },
+              }}
+            >
               Lihat semua siswa →
-            </Link>
-          </div>
-        </section>
+            </Button>
+          </Box>
+        </Card>
 
         <InactiveStudents students={inactiveStudents} />
       </Box>
-    </section>
+    </Stack>
   );
 }

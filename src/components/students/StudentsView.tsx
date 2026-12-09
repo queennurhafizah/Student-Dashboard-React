@@ -175,12 +175,12 @@ export default function StudentsView() {
           borderTop: "1px solid #e2e8f0",
           "& .MuiToolbar-root": {
             minHeight: 56,
-            px: { xs: 1, md: 2 },
+            px: { xs: 1, sm: 2 },
           },
           "& .MuiTablePagination-selectLabel": {
             m: 0,
             fontSize: 13,
-            display: { xs: "none", md: "block" },
+            display: { xs: "none", sm: "block" },
           },
           "& .MuiTablePagination-displayedRows": {
             m: 0,
@@ -203,7 +203,7 @@ export default function StudentsView() {
         count={filtered.length}
         page={currentPage}
         rowsPerPage={rowsPerPage}
-        rowsPerPageOptions={[5, 10]}
+        rowsPerPageOptions={[5, 10, 25, 50]}
         labelRowsPerPage="Baris per halaman"
         onPageChange={(_event, newPage) => setPage(newPage)}
         onRowsPerPageChange={(event) => {
